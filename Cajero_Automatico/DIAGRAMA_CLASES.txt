@@ -1,0 +1,288 @@
+╔════════════════════════════════════════════════════════════════════════════════╗
+║                    DIAGRAMA DE CLASES - SISTEMA CAJERO AUTOMÁTICO              ║
+╚════════════════════════════════════════════════════════════════════════════════╝
+
+═══════════════════════════════════════════════════════════════════════════════════
+1. JERARQUÍA: Account (Cuenta Bancaria)
+═══════════════════════════════════════════════════════════════════════════════════
+
+                           ┌─────────────────────────┐
+                           │   <<abstract>>          │
+                           │       Account           │
+                           ├─────────────────────────┤
+                           │ - accountNumber: String │
+                           │ - balance: double       │
+                           │ - customerId: String    │
+                           │ - active: boolean       │
+                           │ - transactions: List    │
+                           ├─────────────────────────┤
+                           │ + deposit(double)       │
+                           │ + withdraw(double)      │
+                           │ + getAccountType()*     │
+                           │ + calculateFees()*      │
+                           └─────────────────────────┘
+                                      △
+                         ┌────────────┴────────────┐
+                         │                         │
+            ┌────────────────────────┐  ┌──────────────────────┐
+            │   CheckingAccount      │  │   SavingsAccount     │
+            ├────────────────────────┤  ├──────────────────────┤
+            │ - overdraftLimit       │  │ - interestRate       │
+            │ - monthlyFee           │  │ - maxWithdrawals     │
+            │ - freeTransactions     │  │ - minimumBalance     │
+            ├────────────────────────┤  ├──────────────────────┤
+            │ + getAccountType()     │  │ + getAccountType()   │
+            │ + calculateFees()      │  │ + calculateFees()    │
+            │ + withdraw() @Override │  │ + withdraw() @Override│
+            └────────────────────────┘  │ + applyInterest()    │
+                                        └──────────────────────┘
+
+═══════════════════════════════════════════════════════════════════════════════════
+2. JERARQUÍA: Person (Persona)
+═══════════════════════════════════════════════════════════════════════════════════
+
+                           ┌─────────────────────────┐
+                           │   <<abstract>>          │
+                           │        Person           │
+                           ├─────────────────────────┤
+                           │ - id: String            │
+                           │ - firstName: String     │
+                           │ - lastName: String      │
+                           │ - documentId: String    │
+                           │ - email: String         │
+                           ├─────────────────────────┤
+                           │ + getRole()*            │
+                           │ + getSpecificInfo()*    │
+                           │ + getFullName()         │
+                           └─────────────────────────┘
+                                      △
+                         ┌────────────┴────────────┐
+                         │                         │
+              ┌──────────────────┐      ┌──────────────────────┐
+              │    Customer      │      │   BankEmployee       │
+              ├──────────────────┤      ├──────────────────────┤
+              │ - customerNumber │      │ - employeeId         │
+              │ - accounts: List │      │ - position           │
+              │ - customerType   │      │ - department         │
+              ├──────────────────┤      │ - canReplenishATM    │
+              │ + getRole()      │      ├──────────────────────┤
+              │ + addAccount()   │      │ + getRole()          │
+              │ + getTotalBalance│      │ + grantPermissions() │
+              └──────────────────┘      └──────────────────────┘
+                      │ 1:N
+                      │ has
+                      ▼
+                 [Account]
+
+═══════════════════════════════════════════════════════════════════════════════════
+3. JERARQUÍA: Transaction (Transacción)
+═══════════════════════════════════════════════════════════════════════════════════
+
+                           ┌─────────────────────────┐
+                           │   <<abstract>>          │
+                           │     Transaction         │
+                           ├─────────────────────────┤
+                           │ - id: String            │
+                           │ - accountNumber: String │
+                           │ - amount: double        │
+                           │ - timestamp: DateTime   │
+                           │ - status: String        │
+                           ├─────────────────────────┤
+                           │ + execute()*            │
+                           │ + validate()*           │
+                           │ + getTransactionType()* │
+                           └─────────────────────────┘
+                                      △
+              ┌───────────┬───────────┴──────────┬────────────┐
+              │           │                      │            │
+    ┌─────────────────┐ ┌──────────────────┐ ┌─────────────────┐ ┌─────────────────┐
+    │ Withdrawal      │ │ Deposit          │ │ Transfer        │ │ BalanceInquiry  │
+    │ Transaction     │ │ Transaction      │ │ Transaction     │ │ Transaction     │
+    ├─────────────────┤ ├──────────────────┤ ├─────────────────┤ ├─────────────────┤
+    │ - cashDispensed │ │ - depositMethod  │ │ - destAccount   │ │                 │
+    ├─────────────────┤ ├──────────────────┤ ├─────────────────┤ ├─────────────────┤
+    │ + execute()     │ │ + execute()      │ │ + execute()     │ │ + execute()     │
+    │ + validate()    │ │ + validate()     │ │ + validate()    │ │ + validate()    │
+    └─────────────────┘ └──────────────────┘ └─────────────────┘ └─────────────────┘
+
+═══════════════════════════════════════════════════════════════════════════════════
+4. INTERFAZ: Device (Dispositivo del Cajero)
+═══════════════════════════════════════════════════════════════════════════════════
+
+                           ┌─────────────────────────┐
+                           │   <<interface>>         │
+                           │       Device            │
+                           ├─────────────────────────┤
+                           │ + initialize()          │
+                           │ + getStatus()           │
+                           │ + isOperational()       │
+                           │ + reset()               │
+                           │ + getDeviceName()       │
+                           └─────────────────────────┘
+                                      △
+              ┌───────────┬───────────┴──────────┬────────────┐
+              │           │                      │            │
+    ┌─────────────────┐ ┌──────────────────┐ ┌─────────────┐ ┌────────────┐
+    │   CardReader    │ │  CashDispenser   │ │   Screen    │ │  Printer   │
+    ├─────────────────┤ ├──────────────────┤ ├─────────────┤ ├────────────┤
+    │ - currentCard   │ │ - billInventory  │ │ - message   │ │ - paperLevel│
+    │ - failedAttempts│ │ - totalCash      │ │ - touchEnabl│ │ - receipts │
+    ├─────────────────┤ ├──────────────────┤ ├─────────────┤ ├────────────┤
+    │ + readCard()    │ │ + dispenseCash() │ │ + display() │ │ + print()  │
+    │ + ejectCard()   │ │ + replenish()    │ │ + showMenu()│ │ + refill() │
+    │ + retainCard()  │ │ + needsRefill()  │ │ + showError()│ │            │
+    └─────────────────┘ └──────────────────┘ └─────────────┘ └────────────┘
+
+═══════════════════════════════════════════════════════════════════════════════════
+5. INTERFAZ: Validator<T> (Validador)
+═══════════════════════════════════════════════════════════════════════════════════
+
+                           ┌─────────────────────────┐
+                           │   <<interface>>         │
+                           │    Validator<T>         │
+                           ├─────────────────────────┤
+                           │ + validate(T): boolean  │
+                           │ + getErrorMessage()     │
+                           │ + reset()               │
+                           └─────────────────────────┘
+                                      △
+                         ┌────────────┴────────────┐
+                         │                         │
+              ┌──────────────────┐      ┌──────────────────────┐
+              │   PinValidator   │      │  AmountValidator     │
+              ├──────────────────┤      ├──────────────────────┤
+              │ - correctPin     │      │ - minAmount          │
+              │ - failedAttempts │      │ - maxAmount          │
+              │ - maxAttempts    │      │ - multipleOf         │
+              │ - locked         │      ├──────────────────────┤
+              ├──────────────────┤      │ + validate(Double)   │
+              │ + validate(String│      │ + validateWithBalance│
+              │ + isLocked()     │      └──────────────────────┘
+              │ + getRemainingAt.│
+              └──────────────────┘
+
+═══════════════════════════════════════════════════════════════════════════════════
+6. CLASES DE SOPORTE Y COMPOSICIÓN
+═══════════════════════════════════════════════════════════════════════════════════
+
+┌─────────────────────┐
+│       Card          │
+├─────────────────────┤
+│ - cardNumber        │
+│ - pin               │
+│ - accountNumber     │         ┌──────────────────────────┐
+│ - blocked           │         │    BankDatabase          │
+│ - expirationDate    │         ├──────────────────────────┤
+├─────────────────────┤         │ - customers: Map         │
+│ + validatePin()     │◄────────│ - accounts: Map          │
+│ + block()           │         │ - cards: Map             │
+│ + unblock()         │         │ - employees: Map         │
+│ + isValid()         │         ├──────────────────────────┤
+└─────────────────────┘         │ + getAccount()           │
+                                │ + getCard()              │
+                                │ + authenticateCard()     │
+                                │ + generateTransactionId()│
+                                └──────────────────────────┘
+
+═══════════════════════════════════════════════════════════════════════════════════
+7. CLASE PRINCIPAL: ATM (Composición de Dispositivos)
+═══════════════════════════════════════════════════════════════════════════════════
+
+                        ┌────────────────────────────────┐
+                        │            ATM                 │
+                        ├────────────────────────────────┤
+                        │ - atmId: String                │
+                        │ - location: String             │
+                        │ - sessionActive: boolean       │
+                        ├────────────────────────────────┤
+                        │ COMPOSICIÓN (ATM "tiene"):     │
+                        │ - cardReader: CardReader       │◄───┐
+                        │ - cashDispenser: CashDispenser │◄───┤
+                        │ - screen: Screen               │◄───┤ Composición
+                        │ - printer: Printer             │◄───┤
+                        ├────────────────────────────────┤    │
+                        │ ASOCIACIÓN:                    │    │
+                        │ - bankDatabase: BankDatabase   │◄───┘ Asociación
+                        │ - currentCard: Card            │
+                        │ - currentAccount: Account      │
+                        ├────────────────────────────────┤
+                        │ + initialize()                 │
+                        │ + insertCard()                 │
+                        │ + authenticatePin()            │
+                        │ + checkBalance()               │
+                        │ + withdrawCash()               │
+                        │ + depositCash()                │
+                        │ + transferMoney()              │
+                        │ + ejectCard()                  │
+                        │ + replenishCash()              │
+                        └────────────────────────────────┘
+
+═══════════════════════════════════════════════════════════════════════════════════
+RELACIONES Y ASOCIACIONES
+═══════════════════════════════════════════════════════════════════════════════════
+
+Customer ──────1:N──────> Account
+   │                         │
+   │                         │
+   1:N                      1:1
+   │                         │
+   ▼                         ▼
+  Card ───────────────────> Card
+
+Account ──────1:N──────> Transaction
+
+ATM ─────────◆ (compone) ──> CardReader
+    ─────────◆ (compone) ──> CashDispenser
+    ─────────◆ (compone) ──> Screen
+    ─────────◆ (compone) ──> Printer
+    ─────────◇ (asocia)  ──> BankDatabase
+
+═══════════════════════════════════════════════════════════════════════════════════
+LEYENDA
+═══════════════════════════════════════════════════════════════════════════════════
+
+△         = Herencia (extends/implements)
+*         = Método abstracto
+@Override = Método sobrescrito
+◆         = Composición (el contenedor "posee" el componente)
+◇         = Asociación (el objeto "usa" otro objeto)
+1:N       = Relación uno a muchos
+1:1       = Relación uno a uno
+
+═══════════════════════════════════════════════════════════════════════════════════
+RESUMEN DE CLASES
+═══════════════════════════════════════════════════════════════════════════════════
+
+CLASES BASE (5):
+1. Account (abstracta)
+2. Person (abstracta)
+3. Transaction (abstracta)
+4. Device (interfaz)
+5. Validator<T> (interfaz)
+
+SUBCLASES/IMPLEMENTACIONES (14):
+1. CheckingAccount
+2. SavingsAccount
+3. Customer
+4. BankEmployee
+5. WithdrawalTransaction
+6. DepositTransaction
+7. TransferTransaction
+8. BalanceInquiryTransaction
+9. CardReader
+10. CashDispenser
+11. Screen
+12. Printer
+13. PinValidator
+14. AmountValidator
+
+CLASES DE SOPORTE (3):
+1. Card
+2. BankDatabase
+3. ATM
+
+TOTAL: 22 clases principales + DTOs + Controllers + Services = 26+ clases
+
+═══════════════════════════════════════════════════════════════════════════════════
+FIN DEL DIAGRAMA
+═══════════════════════════════════════════════════════════════════════════════════
