@@ -1,0 +1,20 @@
+package co.edu.umanizales.cajero_automatico.poo.personas.dto;
+
+// 14. DTO
+public class PersonaDTO {
+    private String nombre;
+    private int edad;
+
+    public PersonaDTO() {}
+
+    public PersonaDTO(String nombre, int edad) {
+        this.nombre = nombre;
+        this.edad = edad;
+    }
+
+    public String getNombre() { return nombre; }
+    public void setNombre(String nombre) { this.nombre = nombre; }
+
+    public int getEdad() { return edad; }
+    public void setEdad(int edad) { this.edad = edad; }
+}
