@@ -1,0 +1,466 @@
+<html>
+<head>
+<title>API_EXAMPLES.md</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #c77dbb; font-style: italic;}
+.s4 { color: #6aab73;}
+.s5 { color: #56a8f5;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+API_EXAMPLES.md</font>
+</center></td></tr></table>
+<pre><span class="s0"># </span><span class="s2">Ejemplos de API - Cajero Automático</span>
+
+<span class="s2">Este archivo contiene ejemplos prácticos para probar todas las funcionalidades del sistema.</span>
+
+<span class="s0">## </span><span class="s2">Datos de Cuentas de Prueba</span>
+
+<span class="s0">### </span><span class="s2">Cuenta 1</span>
+<span class="s0">- </span><span class="s1">**</span><span class="s2">Número</span><span class="s1">:** </span><span class="s2">1001</span>
+<span class="s0">- </span><span class="s1">**</span><span class="s2">PIN</span><span class="s1">:** </span><span class="s2">1234</span>
+<span class="s0">- </span><span class="s1">**</span><span class="s2">Saldo Inicial</span><span class="s1">:** $</span><span class="s2">1,000,000</span>
+<span class="s0">- </span><span class="s1">**</span><span class="s2">Tipo</span><span class="s1">:** </span><span class="s2">Ahorros</span>
+<span class="s0">- </span><span class="s1">**</span><span class="s2">Cliente</span><span class="s1">:** </span><span class="s2">Juan Pérez</span>
+
+<span class="s0">### </span><span class="s2">Cuenta 2</span>
+<span class="s0">- </span><span class="s1">**</span><span class="s2">Número</span><span class="s1">:** </span><span class="s2">1002</span>
+<span class="s0">- </span><span class="s1">**</span><span class="s2">PIN</span><span class="s1">:** </span><span class="s2">5678</span>
+<span class="s0">- </span><span class="s1">**</span><span class="s2">Saldo Inicial</span><span class="s1">:** $</span><span class="s2">500,000</span>
+<span class="s0">- </span><span class="s1">**</span><span class="s2">Tipo</span><span class="s1">:** </span><span class="s2">Corriente</span>
+<span class="s0">- </span><span class="s1">**</span><span class="s2">Cliente</span><span class="s1">:** </span><span class="s2">María García</span>
+
+<span class="s0">---</span>
+
+<span class="s0">## </span><span class="s2">1. Consultar Saldo</span>
+
+<span class="s0">### </span><span class="s2">Request</span>
+<span class="s0">```</span><span class="s3">json</span>
+<span class="s4">POST http://localhost:8080/api/cajero/consultar-saldo</span>
+<span class="s4">Content-Type: application/json</span>
+
+<span class="s4">{</span>
+  <span class="s4">&quot;numeroCuenta&quot;: &quot;1001&quot;,</span>
+  <span class="s4">&quot;pin&quot;: &quot;1234&quot;</span>
+<span class="s4">}</span>
+<span class="s0">```</span>
+
+<span class="s0">### </span><span class="s2">Response Exitosa</span>
+<span class="s0">```</span><span class="s3">json</span>
+<span class="s4">{</span>
+  <span class="s4">&quot;exito&quot;: true,</span>
+  <span class="s4">&quot;mensaje&quot;: &quot;Saldo consultado exitosamente&quot;,</span>
+  <span class="s4">&quot;data&quot;: 1000000.0</span>
+<span class="s4">}</span>
+<span class="s0">```</span>
+
+<span class="s0">### </span><span class="s2">cURL</span>
+<span class="s0">```</span><span class="s3">bash</span>
+<span class="s4">curl -X POST http://localhost:8080/api/cajero/consultar-saldo \</span>
+  <span class="s4">-H &quot;Content-Type: application/json&quot; \</span>
+  <span class="s4">-d &quot;{\&quot;numeroCuenta\&quot;:\&quot;1001\&quot;,\&quot;pin\&quot;:\&quot;1234\&quot;}&quot;</span>
+<span class="s0">```</span>
+
+<span class="s0">---</span>
+
+<span class="s0">## </span><span class="s2">2. Realizar Retiro</span>
+
+<span class="s0">### </span><span class="s2">Request</span>
+<span class="s0">```</span><span class="s3">json</span>
+<span class="s4">POST http://localhost:8080/api/cajero/retiro</span>
+<span class="s4">Content-Type: application/json</span>
+
+<span class="s4">{</span>
+  <span class="s4">&quot;numeroCuenta&quot;: &quot;1001&quot;,</span>
+  <span class="s4">&quot;pin&quot;: &quot;1234&quot;,</span>
+  <span class="s4">&quot;monto&quot;: 50000</span>
+<span class="s4">}</span>
+<span class="s0">```</span>
+
+<span class="s0">### </span><span class="s2">Response Exitosa</span>
+<span class="s0">```</span><span class="s3">json</span>
+<span class="s4">{</span>
+  <span class="s4">&quot;exito&quot;: true,</span>
+  <span class="s4">&quot;mensaje&quot;: &quot;Retiro realizado exitosamente&quot;,</span>
+  <span class="s4">&quot;data&quot;: {</span>
+    <span class="s4">&quot;id&quot;: &quot;TRX00000001&quot;,</span>
+    <span class="s4">&quot;tipo&quot;: &quot;RETIRO&quot;,</span>
+    <span class="s4">&quot;monto&quot;: 50000.0,</span>
+    <span class="s4">&quot;fecha&quot;: &quot;2025-10-20T22:06:55&quot;,</span>
+    <span class="s4">&quot;numeroCuenta&quot;: &quot;1001&quot;,</span>
+    <span class="s4">&quot;saldoAnterior&quot;: 1000000.0,</span>
+    <span class="s4">&quot;saldoNuevo&quot;: 950000.0,</span>
+    <span class="s4">&quot;descripcion&quot;: &quot;Retiro en cajero automático&quot;</span>
+  <span class="s4">}</span>
+<span class="s4">}</span>
+<span class="s0">```</span>
+
+<span class="s0">### </span><span class="s2">cURL</span>
+<span class="s0">```</span><span class="s3">bash</span>
+<span class="s4">curl -X POST http://localhost:8080/api/cajero/retiro \</span>
+  <span class="s4">-H &quot;Content-Type: application/json&quot; \</span>
+  <span class="s4">-d &quot;{\&quot;numeroCuenta\&quot;:\&quot;1001\&quot;,\&quot;pin\&quot;:\&quot;1234\&quot;,\&quot;monto\&quot;:50000}&quot;</span>
+<span class="s0">```</span>
+
+<span class="s0">---</span>
+
+<span class="s0">## </span><span class="s2">3. Realizar Depósito</span>
+
+<span class="s0">### </span><span class="s2">Request</span>
+<span class="s0">```</span><span class="s3">json</span>
+<span class="s4">POST http://localhost:8080/api/cajero/deposito</span>
+<span class="s4">Content-Type: application/json</span>
+
+<span class="s4">{</span>
+  <span class="s4">&quot;numeroCuenta&quot;: &quot;1002&quot;,</span>
+  <span class="s4">&quot;monto&quot;: 100000</span>
+<span class="s4">}</span>
+<span class="s0">```</span>
+
+<span class="s0">### </span><span class="s2">Response Exitosa</span>
+<span class="s0">```</span><span class="s3">json</span>
+<span class="s4">{</span>
+  <span class="s4">&quot;exito&quot;: true,</span>
+  <span class="s4">&quot;mensaje&quot;: &quot;Depósito realizado exitosamente&quot;,</span>
+  <span class="s4">&quot;data&quot;: {</span>
+    <span class="s4">&quot;id&quot;: &quot;TRX00000002&quot;,</span>
+    <span class="s4">&quot;tipo&quot;: &quot;DEPOSITO&quot;,</span>
+    <span class="s4">&quot;monto&quot;: 100000.0,</span>
+    <span class="s4">&quot;fecha&quot;: &quot;2025-10-20T22:06:55&quot;,</span>
+    <span class="s4">&quot;numeroCuenta&quot;: &quot;1002&quot;,</span>
+    <span class="s4">&quot;saldoAnterior&quot;: 500000.0,</span>
+    <span class="s4">&quot;saldoNuevo&quot;: 600000.0,</span>
+    <span class="s4">&quot;descripcion&quot;: &quot;Depósito en cajero automático&quot;</span>
+  <span class="s4">}</span>
+<span class="s4">}</span>
+<span class="s0">```</span>
+
+<span class="s0">### </span><span class="s2">cURL</span>
+<span class="s0">```</span><span class="s3">bash</span>
+<span class="s4">curl -X POST http://localhost:8080/api/cajero/deposito \</span>
+  <span class="s4">-H &quot;Content-Type: application/json&quot; \</span>
+  <span class="s4">-d &quot;{\&quot;numeroCuenta\&quot;:\&quot;1002\&quot;,\&quot;monto\&quot;:100000}&quot;</span>
+<span class="s0">```</span>
+
+<span class="s0">---</span>
+
+<span class="s0">## </span><span class="s2">4. Realizar Transferencia</span>
+
+<span class="s0">### </span><span class="s2">Request</span>
+<span class="s0">```</span><span class="s3">json</span>
+<span class="s4">POST http://localhost:8080/api/cajero/transferencia</span>
+<span class="s4">Content-Type: application/json</span>
+
+<span class="s4">{</span>
+  <span class="s4">&quot;numeroCuentaOrigen&quot;: &quot;1001&quot;,</span>
+  <span class="s4">&quot;numeroCuentaDestino&quot;: &quot;1002&quot;,</span>
+  <span class="s4">&quot;pin&quot;: &quot;1234&quot;,</span>
+  <span class="s4">&quot;monto&quot;: 75000</span>
+<span class="s4">}</span>
+<span class="s0">```</span>
+
+<span class="s0">### </span><span class="s2">Response Exitosa</span>
+<span class="s0">```</span><span class="s3">json</span>
+<span class="s4">{</span>
+  <span class="s4">&quot;exito&quot;: true,</span>
+  <span class="s4">&quot;mensaje&quot;: &quot;Transferencia realizada exitosamente&quot;,</span>
+  <span class="s4">&quot;data&quot;: {</span>
+    <span class="s4">&quot;id&quot;: &quot;TRX00000003&quot;,</span>
+    <span class="s4">&quot;tipo&quot;: &quot;TRANSFERENCIA&quot;,</span>
+    <span class="s4">&quot;monto&quot;: 75000.0,</span>
+    <span class="s4">&quot;fecha&quot;: &quot;2025-10-20T22:06:55&quot;,</span>
+    <span class="s4">&quot;numeroCuenta&quot;: &quot;1001&quot;,</span>
+    <span class="s4">&quot;cuentaDestino&quot;: &quot;1002&quot;,</span>
+    <span class="s4">&quot;saldoAnterior&quot;: 1000000.0,</span>
+    <span class="s4">&quot;saldoNuevo&quot;: 925000.0,</span>
+    <span class="s4">&quot;descripcion&quot;: &quot;Transferencia a cuenta 1002&quot;</span>
+  <span class="s4">}</span>
+<span class="s4">}</span>
+<span class="s0">```</span>
+
+<span class="s0">### </span><span class="s2">cURL</span>
+<span class="s0">```</span><span class="s3">bash</span>
+<span class="s4">curl -X POST http://localhost:8080/api/cajero/transferencia \</span>
+  <span class="s4">-H &quot;Content-Type: application/json&quot; \</span>
+  <span class="s4">-d &quot;{\&quot;numeroCuentaOrigen\&quot;:\&quot;1001\&quot;,\&quot;numeroCuentaDestino\&quot;:\&quot;1002\&quot;,\&quot;pin\&quot;:\&quot;1234\&quot;,\&quot;monto\&quot;:75000}&quot;</span>
+<span class="s0">```</span>
+
+<span class="s0">---</span>
+
+<span class="s0">## </span><span class="s2">5. Obtener Historial de Transacciones</span>
+
+<span class="s0">### </span><span class="s2">Request</span>
+<span class="s0">```</span><span class="s3">json</span>
+<span class="s4">POST http://localhost:8080/api/cajero/historial</span>
+<span class="s4">Content-Type: application/json</span>
+
+<span class="s4">{</span>
+  <span class="s4">&quot;numeroCuenta&quot;: &quot;1001&quot;,</span>
+  <span class="s4">&quot;pin&quot;: &quot;1234&quot;</span>
+<span class="s4">}</span>
+<span class="s0">```</span>
+
+<span class="s0">### </span><span class="s2">Response Exitosa</span>
+<span class="s0">```</span><span class="s3">json</span>
+<span class="s4">{</span>
+  <span class="s4">&quot;exito&quot;: true,</span>
+  <span class="s4">&quot;mensaje&quot;: &quot;Historial obtenido exitosamente&quot;,</span>
+  <span class="s4">&quot;data&quot;: [</span>
+    <span class="s4">{</span>
+      <span class="s4">&quot;id&quot;: &quot;TRX00000001&quot;,</span>
+      <span class="s4">&quot;tipo&quot;: &quot;CONSULTA_SALDO&quot;,</span>
+      <span class="s4">&quot;monto&quot;: 0.0,</span>
+      <span class="s4">&quot;fecha&quot;: &quot;2025-10-20T22:00:00&quot;,</span>
+      <span class="s4">&quot;numeroCuenta&quot;: &quot;1001&quot;,</span>
+      <span class="s4">&quot;saldoAnterior&quot;: 1000000.0,</span>
+      <span class="s4">&quot;saldoNuevo&quot;: 1000000.0,</span>
+      <span class="s4">&quot;descripcion&quot;: &quot;Consulta de saldo&quot;</span>
+    <span class="s4">},</span>
+    <span class="s4">{</span>
+      <span class="s4">&quot;id&quot;: &quot;TRX00000002&quot;,</span>
+      <span class="s4">&quot;tipo&quot;: &quot;RETIRO&quot;,</span>
+      <span class="s4">&quot;monto&quot;: 50000.0,</span>
+      <span class="s4">&quot;fecha&quot;: &quot;2025-10-20T22:05:00&quot;,</span>
+      <span class="s4">&quot;numeroCuenta&quot;: &quot;1001&quot;,</span>
+      <span class="s4">&quot;saldoAnterior&quot;: 1000000.0,</span>
+      <span class="s4">&quot;saldoNuevo&quot;: 950000.0,</span>
+      <span class="s4">&quot;descripcion&quot;: &quot;Retiro en cajero automático&quot;</span>
+    <span class="s4">}</span>
+  <span class="s4">]</span>
+<span class="s4">}</span>
+<span class="s0">```</span>
+
+<span class="s0">### </span><span class="s2">cURL</span>
+<span class="s0">```</span><span class="s3">bash</span>
+<span class="s4">curl -X POST http://localhost:8080/api/cajero/historial \</span>
+  <span class="s4">-H &quot;Content-Type: application/json&quot; \</span>
+  <span class="s4">-d &quot;{\&quot;numeroCuenta\&quot;:\&quot;1001\&quot;,\&quot;pin\&quot;:\&quot;1234\&quot;}&quot;</span>
+<span class="s0">```</span>
+
+<span class="s0">---</span>
+
+<span class="s0">## </span><span class="s2">6. Listar Todas las Cuentas</span>
+
+<span class="s0">### </span><span class="s2">Request</span>
+<span class="s0">```</span><span class="s3">json</span>
+<span class="s4">GET http://localhost:8080/api/cuentas</span>
+<span class="s0">```</span>
+
+<span class="s0">### </span><span class="s2">Response Exitosa</span>
+<span class="s0">```</span><span class="s3">json</span>
+<span class="s4">{</span>
+  <span class="s4">&quot;exito&quot;: true,</span>
+  <span class="s4">&quot;mensaje&quot;: &quot;Cuentas obtenidas exitosamente&quot;,</span>
+  <span class="s4">&quot;data&quot;: [</span>
+    <span class="s4">{</span>
+      <span class="s4">&quot;numeroCuenta&quot;: &quot;1001&quot;,</span>
+      <span class="s4">&quot;tipoCuenta&quot;: &quot;AHORROS&quot;,</span>
+      <span class="s4">&quot;saldo&quot;: 1000000.0,</span>
+      <span class="s4">&quot;activa&quot;: true,</span>
+      <span class="s4">&quot;cliente&quot;: {</span>
+        <span class="s4">&quot;id&quot;: &quot;1&quot;,</span>
+        <span class="s4">&quot;nombre&quot;: &quot;Juan&quot;,</span>
+        <span class="s4">&quot;apellido&quot;: &quot;Pérez&quot;,</span>
+        <span class="s4">&quot;documentoIdentidad&quot;: &quot;123456789&quot;,</span>
+        <span class="s4">&quot;telefono&quot;: &quot;3001234567&quot;,</span>
+        <span class="s4">&quot;email&quot;: &quot;juan@email.com&quot;</span>
+      <span class="s4">}</span>
+    <span class="s4">},</span>
+    <span class="s4">{</span>
+      <span class="s4">&quot;numeroCuenta&quot;: &quot;1002&quot;,</span>
+      <span class="s4">&quot;tipoCuenta&quot;: &quot;CORRIENTE&quot;,</span>
+      <span class="s4">&quot;saldo&quot;: 500000.0,</span>
+      <span class="s4">&quot;activa&quot;: true,</span>
+      <span class="s4">&quot;cliente&quot;: {</span>
+        <span class="s4">&quot;id&quot;: &quot;2&quot;,</span>
+        <span class="s4">&quot;nombre&quot;: &quot;María&quot;,</span>
+        <span class="s4">&quot;apellido&quot;: &quot;García&quot;,</span>
+        <span class="s4">&quot;documentoIdentidad&quot;: &quot;987654321&quot;,</span>
+        <span class="s4">&quot;telefono&quot;: &quot;3009876543&quot;,</span>
+        <span class="s4">&quot;email&quot;: &quot;maria@email.com&quot;</span>
+      <span class="s4">}</span>
+    <span class="s4">}</span>
+  <span class="s4">]</span>
+<span class="s4">}</span>
+<span class="s0">```</span>
+
+<span class="s0">### </span><span class="s2">cURL</span>
+<span class="s0">```</span><span class="s3">bash</span>
+<span class="s4">curl -X GET http://localhost:8080/api/cuentas</span>
+<span class="s0">```</span>
+
+<span class="s0">---</span>
+
+<span class="s0">## </span><span class="s2">7. Obtener Cuenta Específica</span>
+
+<span class="s0">### </span><span class="s2">Request</span>
+<span class="s0">```</span><span class="s3">json</span>
+<span class="s4">GET http://localhost:8080/api/cuentas/1001</span>
+<span class="s0">```</span>
+
+<span class="s0">### </span><span class="s2">Response Exitosa</span>
+<span class="s0">```</span><span class="s3">json</span>
+<span class="s4">{</span>
+  <span class="s4">&quot;exito&quot;: true,</span>
+  <span class="s4">&quot;mensaje&quot;: &quot;Cuenta encontrada&quot;,</span>
+  <span class="s4">&quot;data&quot;: {</span>
+    <span class="s4">&quot;numeroCuenta&quot;: &quot;1001&quot;,</span>
+    <span class="s4">&quot;tipoCuenta&quot;: &quot;AHORROS&quot;,</span>
+    <span class="s4">&quot;saldo&quot;: 1000000.0,</span>
+    <span class="s4">&quot;activa&quot;: true,</span>
+    <span class="s4">&quot;fechaCreacion&quot;: &quot;2025-10-20T20:00:00&quot;,</span>
+    <span class="s4">&quot;cliente&quot;: {</span>
+      <span class="s4">&quot;id&quot;: &quot;1&quot;,</span>
+      <span class="s4">&quot;nombre&quot;: &quot;Juan&quot;,</span>
+      <span class="s4">&quot;apellido&quot;: &quot;Pérez&quot;,</span>
+      <span class="s4">&quot;documentoIdentidad&quot;: &quot;123456789&quot;,</span>
+      <span class="s4">&quot;telefono&quot;: &quot;3001234567&quot;,</span>
+      <span class="s4">&quot;email&quot;: &quot;juan@email.com&quot;</span>
+    <span class="s4">},</span>
+    <span class="s4">&quot;transacciones&quot;: []</span>
+  <span class="s4">}</span>
+<span class="s4">}</span>
+<span class="s0">```</span>
+
+<span class="s0">### </span><span class="s2">cURL</span>
+<span class="s0">```</span><span class="s3">bash</span>
+<span class="s4">curl -X GET http://localhost:8080/api/cuentas/1001</span>
+<span class="s0">```</span>
+
+<span class="s0">---</span>
+
+<span class="s0">## </span><span class="s2">8. Crear Nueva Cuenta</span>
+
+<span class="s0">### </span><span class="s2">Request</span>
+<span class="s0">```</span><span class="s3">json</span>
+<span class="s4">POST http://localhost:8080/api/cuentas</span>
+<span class="s4">Content-Type: application/json</span>
+
+<span class="s4">{</span>
+  <span class="s4">&quot;numeroCuenta&quot;: &quot;1003&quot;,</span>
+  <span class="s4">&quot;tipoCuenta&quot;: &quot;AHORROS&quot;,</span>
+  <span class="s4">&quot;pin&quot;: &quot;9999&quot;,</span>
+  <span class="s4">&quot;cliente&quot;: {</span>
+    <span class="s4">&quot;id&quot;: &quot;3&quot;,</span>
+    <span class="s4">&quot;nombre&quot;: &quot;Carlos&quot;,</span>
+    <span class="s4">&quot;apellido&quot;: &quot;López&quot;,</span>
+    <span class="s4">&quot;documentoIdentidad&quot;: &quot;456789123&quot;,</span>
+    <span class="s4">&quot;telefono&quot;: &quot;3005556677&quot;,</span>
+    <span class="s4">&quot;email&quot;: &quot;carlos@email.com&quot;</span>
+  <span class="s4">}</span>
+<span class="s4">}</span>
+<span class="s0">```</span>
+
+<span class="s0">### </span><span class="s2">Response Exitosa</span>
+<span class="s0">```</span><span class="s3">json</span>
+<span class="s4">{</span>
+  <span class="s4">&quot;exito&quot;: true,</span>
+  <span class="s4">&quot;mensaje&quot;: &quot;Cuenta creada exitosamente&quot;,</span>
+  <span class="s4">&quot;data&quot;: {</span>
+    <span class="s4">&quot;numeroCuenta&quot;: &quot;1003&quot;,</span>
+    <span class="s4">&quot;tipoCuenta&quot;: &quot;AHORROS&quot;,</span>
+    <span class="s4">&quot;saldo&quot;: 0.0,</span>
+    <span class="s4">&quot;activa&quot;: true,</span>
+    <span class="s4">&quot;fechaCreacion&quot;: &quot;2025-10-20T22:06:55&quot;,</span>
+    <span class="s4">&quot;cliente&quot;: {</span>
+      <span class="s4">&quot;id&quot;: &quot;3&quot;,</span>
+      <span class="s4">&quot;nombre&quot;: &quot;Carlos&quot;,</span>
+      <span class="s4">&quot;apellido&quot;: &quot;López&quot;,</span>
+      <span class="s4">&quot;documentoIdentidad&quot;: &quot;456789123&quot;,</span>
+      <span class="s4">&quot;telefono&quot;: &quot;3005556677&quot;,</span>
+      <span class="s4">&quot;email&quot;: &quot;carlos@email.com&quot;</span>
+    <span class="s4">}</span>
+  <span class="s4">}</span>
+<span class="s4">}</span>
+<span class="s0">```</span>
+
+<span class="s0">### </span><span class="s2">cURL</span>
+<span class="s0">```</span><span class="s3">bash</span>
+<span class="s4">curl -X POST http://localhost:8080/api/cuentas \</span>
+  <span class="s4">-H &quot;Content-Type: application/json&quot; \</span>
+  <span class="s4">-d &quot;{\&quot;numeroCuenta\&quot;:\&quot;1003\&quot;,\&quot;tipoCuenta\&quot;:\&quot;AHORROS\&quot;,\&quot;pin\&quot;:\&quot;9999\&quot;,\&quot;cliente\&quot;:{\&quot;id\&quot;:\&quot;3\&quot;,\&quot;nombre\&quot;:\&quot;Carlos\&quot;,\&quot;apellido\&quot;:\&quot;López\&quot;,\&quot;documentoIdentidad\&quot;:\&quot;456789123\&quot;,\&quot;telefono\&quot;:\&quot;3005556677\&quot;,\&quot;email\&quot;:\&quot;carlos@email.com\&quot;}}&quot;</span>
+<span class="s0">```</span>
+
+<span class="s0">---</span>
+
+<span class="s0">## </span><span class="s2">Casos de Error</span>
+
+<span class="s0">### </span><span class="s2">PIN Incorrecto</span>
+<span class="s0">```</span><span class="s3">json</span>
+<span class="s4">{</span>
+  <span class="s4">&quot;exito&quot;: false,</span>
+  <span class="s4">&quot;mensaje&quot;: &quot;PIN incorrecto&quot;,</span>
+  <span class="s4">&quot;data&quot;: null</span>
+<span class="s4">}</span>
+<span class="s0">```</span>
+
+<span class="s0">### </span><span class="s2">Saldo Insuficiente</span>
+<span class="s0">```</span><span class="s3">json</span>
+<span class="s4">{</span>
+  <span class="s4">&quot;exito&quot;: false,</span>
+  <span class="s4">&quot;mensaje&quot;: &quot;Saldo insuficiente&quot;,</span>
+  <span class="s4">&quot;data&quot;: null</span>
+<span class="s4">}</span>
+<span class="s0">```</span>
+
+<span class="s0">### </span><span class="s2">Cuenta No Encontrada</span>
+<span class="s0">```</span><span class="s3">json</span>
+<span class="s4">{</span>
+  <span class="s4">&quot;exito&quot;: false,</span>
+  <span class="s4">&quot;mensaje&quot;: &quot;Cuenta no encontrada&quot;,</span>
+  <span class="s4">&quot;data&quot;: null</span>
+<span class="s4">}</span>
+<span class="s0">```</span>
+
+<span class="s0">### </span><span class="s2">Monto Inválido</span>
+<span class="s0">```</span><span class="s3">json</span>
+<span class="s4">{</span>
+  <span class="s4">&quot;exito&quot;: false,</span>
+  <span class="s4">&quot;mensaje&quot;: &quot;El monto debe ser mayor a cero&quot;,</span>
+  <span class="s4">&quot;data&quot;: null</span>
+<span class="s4">}</span>
+<span class="s0">```</span>
+
+<span class="s0">---</span>
+
+<span class="s0">## </span><span class="s2">Secuencia de Prueba Completa</span>
+
+<span class="s0">1. </span><span class="s1">**</span><span class="s2">Listar todas las cuentas</span><span class="s1">** </span><span class="s2">para ver el estado inicial</span>
+<span class="s0">2. </span><span class="s1">**</span><span class="s2">Consultar saldo</span><span class="s1">** </span><span class="s2">de la cuenta 1001</span>
+<span class="s0">3. </span><span class="s1">**</span><span class="s2">Realizar un retiro</span><span class="s1">** </span><span class="s2">de </span><span class="s1">$</span><span class="s2">50,000 de la cuenta 1001</span>
+<span class="s0">4. </span><span class="s1">**</span><span class="s2">Realizar un depósito</span><span class="s1">** </span><span class="s2">de </span><span class="s1">$</span><span class="s2">100,000 en la cuenta 1002</span>
+<span class="s0">5. </span><span class="s1">**</span><span class="s2">Realizar una transferencia</span><span class="s1">** </span><span class="s2">de </span><span class="s1">$</span><span class="s2">75,000 de 1001 a 1002</span>
+<span class="s0">6. </span><span class="s1">**</span><span class="s2">Obtener historial</span><span class="s1">** </span><span class="s2">de transacciones de la cuenta 1001</span>
+<span class="s0">7. </span><span class="s1">**</span><span class="s2">Crear una nueva cuenta</span><span class="s1">** </span><span class="s2">1003</span>
+<span class="s0">8. </span><span class="s1">**</span><span class="s2">Consultar saldo</span><span class="s1">** </span><span class="s2">de la nueva cuenta</span>
+
+<span class="s0">---</span>
+
+<span class="s0">## </span><span class="s2">Herramientas Recomendadas para Probar la API</span>
+
+<span class="s0">- </span><span class="s1">**</span><span class="s2">Postman</span><span class="s1">**: [</span><span class="s5">https://www.postman.com/</span><span class="s1">](</span><span class="s5">https://www.postman.com/</span><span class="s1">)</span>
+<span class="s0">- </span><span class="s1">**</span><span class="s2">Insomnia</span><span class="s1">**: [</span><span class="s5">https://insomnia.rest/</span><span class="s1">](</span><span class="s5">https://insomnia.rest/</span><span class="s1">)</span>
+<span class="s0">- </span><span class="s1">**</span><span class="s2">Thunder Client</span><span class="s1">**: </span><span class="s2">Extensión de VS Code</span>
+<span class="s0">- </span><span class="s1">**</span><span class="s2">cURL</span><span class="s1">**: </span><span class="s2">Línea de comandos</span>
+<span class="s0">- </span><span class="s1">**</span><span class="s2">HTTPie</span><span class="s1">**: [</span><span class="s5">https://httpie.io/</span><span class="s1">](</span><span class="s5">https://httpie.io/</span><span class="s1">)</span>
+
+<span class="s0">---</span>
+
+<span class="s0">## </span><span class="s2">Notas Importantes</span>
+
+<span class="s0">- </span><span class="s2">Todos los endpoints que requieren autenticación necesitan el </span><span class="s1">**</span><span class="s2">número de cuenta</span><span class="s1">** </span><span class="s2">y el </span><span class="s1">**</span><span class="s2">PIN</span><span class="s1">**</span>
+<span class="s0">- </span><span class="s2">Los depósitos NO requieren PIN </span><span class="s1">(</span><span class="s2">simulando depósito en efectivo</span><span class="s1">)</span>
+<span class="s0">- </span><span class="s2">Las transferencias requieren que ambas cuentas estén activas</span>
+<span class="s0">- </span><span class="s2">El historial de transacciones incluye consultas de saldo, retiros, depósitos y transferencias</span>
+<span class="s0">- </span><span class="s2">Los montos deben ser mayores a cero</span>
+<span class="s0">- </span><span class="s2">Los IDs de transacción son generados automáticamente en formato TRX00000001, TRX00000002, etc.</span>
+</pre>
+</body>
+</html>

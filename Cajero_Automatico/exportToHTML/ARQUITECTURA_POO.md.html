@@ -1,0 +1,489 @@
+<html>
+<head>
+<title>ARQUITECTURA_POO.md</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #bcbec4;}
+.s1 { color: #cf8e6d;}
+.s2 { color: #bcbec4;}
+.s3 { color: #c77dbb; font-style: italic;}
+.s4 { color: #6aab73;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+ARQUITECTURA_POO.md</font>
+</center></td></tr></table>
+<pre>
+
+<span class="s1"># </span><span class="s2">Arquitectura POO - Sistema de Cajero Automático</span>
+
+<span class="s1">## </span><span class="s2">📋 Listado de Clases Base y sus Derivados</span>
+
+<span class="s1">### </span><span class="s2">1. Account </span><span class="s0">(</span><span class="s2">Clase Base Abstracta</span><span class="s0">)</span>
+<span class="s0">**</span><span class="s2">Ubicación</span><span class="s0">:** </span><span class="s2">`co.edu.umanizales.cajero_automatico.model.account.Account`</span>
+
+<span class="s0">**</span><span class="s2">Responsabilidad</span><span class="s0">:** </span><span class="s2">Representa una cuenta bancaria genérica con operaciones de depósito, retiro y gestión de transacciones.</span>
+
+<span class="s0">**</span><span class="s2">Principios POO Demostrados</span><span class="s0">:**</span>
+<span class="s1">- </span><span class="s2">✅ </span><span class="s0">**</span><span class="s2">Encapsulamiento</span><span class="s0">**: </span><span class="s2">Atributos protegidos con getters/setters</span>
+<span class="s1">- </span><span class="s2">✅ </span><span class="s0">**</span><span class="s2">Abstracción</span><span class="s0">**: </span><span class="s2">Métodos abstractos `getAccountType</span><span class="s0">()</span><span class="s2">` y `calculateFees</span><span class="s0">()</span><span class="s2">`</span>
+<span class="s1">- </span><span class="s2">✅ </span><span class="s0">**</span><span class="s2">Polimorfismo</span><span class="s0">**: </span><span class="s2">Comportamiento diferente según tipo de cuenta</span>
+<span class="s1">- </span><span class="s2">✅ </span><span class="s0">**</span><span class="s2">Composición</span><span class="s0">**: </span><span class="s2">Contiene lista de Transaction</span>
+
+<span class="s0">**</span><span class="s2">Subclases</span><span class="s0">:**</span>
+
+<span class="s1">#### </span><span class="s2">1.1 CheckingAccount </span><span class="s0">(</span><span class="s2">Cuenta Corriente</span><span class="s0">)</span>
+<span class="s0">**</span><span class="s2">Ubicación</span><span class="s0">:** </span><span class="s2">`co.edu.umanizales.cajero_automatico.model.account.CheckingAccount`</span>
+
+<span class="s0">**</span><span class="s2">Características específicas</span><span class="s0">:**</span>
+<span class="s1">- </span><span class="s2">Sobregiro permitido</span>
+<span class="s1">- </span><span class="s2">Cuota de manejo mensual</span>
+<span class="s1">- </span><span class="s2">Límite de retiro más alto</span>
+<span class="s1">- </span><span class="s2">Transacciones gratis limitadas</span>
+
+<span class="s0">**</span><span class="s2">Métodos sobreescritos</span><span class="s0">:**</span>
+<span class="s1">- </span><span class="s2">`getAccountType</span><span class="s0">()</span><span class="s2">` → </span><span class="s0">&quot;</span><span class="s2">CUENTA CORRIENTE</span><span class="s0">&quot;</span>
+<span class="s1">- </span><span class="s2">`calculateFees</span><span class="s0">()</span><span class="s2">` → Calcula cuota mensual + comisiones por transacción</span>
+<span class="s1">- </span><span class="s2">`withdraw</span><span class="s0">()</span><span class="s2">` → Permite sobregiro</span>
+<span class="s1">- </span><span class="s2">`getAvailableBalance</span><span class="s0">()</span><span class="s2">` → Incluye sobregiro</span>
+
+<span class="s1">#### </span><span class="s2">1.2 SavingsAccount </span><span class="s0">(</span><span class="s2">Cuenta de Ahorros</span><span class="s0">)</span>
+<span class="s0">**</span><span class="s2">Ubicación</span><span class="s0">:** </span><span class="s2">`co.edu.umanizales.cajero_automatico.model.account.SavingsAccount`</span>
+
+<span class="s0">**</span><span class="s2">Características específicas</span><span class="s0">:**</span>
+<span class="s1">- </span><span class="s2">Tasa de interés anual</span>
+<span class="s1">- </span><span class="s2">Límite de retiros mensuales</span>
+<span class="s1">- </span><span class="s2">Saldo mínimo requerido</span>
+<span class="s1">- </span><span class="s2">Sin cuota de manejo</span>
+
+<span class="s0">**</span><span class="s2">Métodos sobreescritos</span><span class="s0">:**</span>
+<span class="s1">- </span><span class="s2">`getAccountType</span><span class="s0">()</span><span class="s2">` → </span><span class="s0">&quot;</span><span class="s2">CUENTA DE AHORROS</span><span class="s0">&quot;</span>
+<span class="s1">- </span><span class="s2">`calculateFees</span><span class="s0">()</span><span class="s2">` → Retorna intereses ganados </span><span class="s0">(</span><span class="s2">negativo</span><span class="s0">)</span>
+<span class="s1">- </span><span class="s2">`withdraw</span><span class="s0">()</span><span class="s2">` → Valida retiros mensuales y saldo mínimo</span>
+
+<span class="s1">---</span>
+
+<span class="s1">### </span><span class="s2">2. Person </span><span class="s0">(</span><span class="s2">Clase Base Abstracta</span><span class="s0">)</span>
+<span class="s0">**</span><span class="s2">Ubicación</span><span class="s0">:** </span><span class="s2">`co.edu.umanizales.cajero_automatico.model.person.Person`</span>
+
+<span class="s0">**</span><span class="s2">Responsabilidad</span><span class="s0">:** </span><span class="s2">Representa una persona genérica en el sistema bancario.</span>
+
+<span class="s0">**</span><span class="s2">Principios POO Demostrados</span><span class="s0">:**</span>
+<span class="s1">- </span><span class="s2">✅ </span><span class="s0">**</span><span class="s2">Encapsulamiento</span><span class="s0">**: </span><span class="s2">Datos personales protegidos</span>
+<span class="s1">- </span><span class="s2">✅ </span><span class="s0">**</span><span class="s2">Abstracción</span><span class="s0">**: </span><span class="s2">Métodos abstractos `getRole</span><span class="s0">()</span><span class="s2">` y `getSpecificInfo</span><span class="s0">()</span><span class="s2">`</span>
+<span class="s1">- </span><span class="s2">✅ </span><span class="s0">**</span><span class="s2">Polimorfismo</span><span class="s0">**: </span><span class="s2">Cada tipo de persona tiene comportamiento específico</span>
+
+<span class="s0">**</span><span class="s2">Subclases</span><span class="s0">:**</span>
+
+<span class="s1">#### </span><span class="s2">2.1 Customer </span><span class="s0">(</span><span class="s2">Cliente</span><span class="s0">)</span>
+<span class="s0">**</span><span class="s2">Ubicación</span><span class="s0">:** </span><span class="s2">`co.edu.umanizales.cajero_automatico.model.person.Customer`</span>
+
+<span class="s0">**</span><span class="s2">Características específicas</span><span class="s0">:**</span>
+<span class="s1">- </span><span class="s2">Número de cliente único</span>
+<span class="s1">- </span><span class="s2">Tipo de cliente </span><span class="s0">(</span><span class="s2">VIP, Regular</span><span class="s0">)</span>
+<span class="s1">- </span><span class="s2">Lista de cuentas asociadas</span>
+<span class="s1">- </span><span class="s2">Fecha de registro</span>
+
+<span class="s0">**</span><span class="s2">Métodos sobreescritos</span><span class="s0">:**</span>
+<span class="s1">- </span><span class="s2">`getRole</span><span class="s0">()</span><span class="s2">` → </span><span class="s0">&quot;</span><span class="s2">CLIENTE</span><span class="s0">&quot;</span>
+<span class="s1">- </span><span class="s2">`getSpecificInfo</span><span class="s0">()</span><span class="s2">` → Información de cliente</span>
+
+<span class="s0">**</span><span class="s2">Asociaciones</span><span class="s0">:**</span>
+<span class="s1">- </span><span class="s0">**</span><span class="s2">Tiene múltiples</span><span class="s0">** </span><span class="s2">`Account` </span><span class="s0">(</span><span class="s2">Asociación 1</span><span class="s0">:</span><span class="s2">N</span><span class="s0">)</span>
+
+<span class="s1">#### </span><span class="s2">2.2 BankEmployee </span><span class="s0">(</span><span class="s2">Empleado del Banco</span><span class="s0">)</span>
+<span class="s0">**</span><span class="s2">Ubicación</span><span class="s0">:** </span><span class="s2">`co.edu.umanizales.cajero_automatico.model.person.BankEmployee`</span>
+
+<span class="s0">**</span><span class="s2">Características específicas</span><span class="s0">:**</span>
+<span class="s1">- </span><span class="s2">ID de empleado</span>
+<span class="s1">- </span><span class="s2">Cargo y departamento</span>
+<span class="s1">- </span><span class="s2">Permisos administrativos</span>
+<span class="s1">- </span><span class="s2">Salario</span>
+
+<span class="s0">**</span><span class="s2">Métodos sobreescritos</span><span class="s0">:**</span>
+<span class="s1">- </span><span class="s2">`getRole</span><span class="s0">()</span><span class="s2">` → </span><span class="s0">&quot;</span><span class="s2">EMPLEADO_BANCO</span><span class="s0">&quot;</span>
+<span class="s1">- </span><span class="s2">`getSpecificInfo</span><span class="s0">()</span><span class="s2">` → Información laboral</span>
+
+<span class="s1">---</span>
+
+<span class="s1">### </span><span class="s2">3. Device </span><span class="s0">(</span><span class="s2">Interfaz</span><span class="s0">)</span>
+<span class="s0">**</span><span class="s2">Ubicación</span><span class="s0">:** </span><span class="s2">`co.edu.umanizales.cajero_automatico.model.device.Device`</span>
+
+<span class="s0">**</span><span class="s2">Responsabilidad</span><span class="s0">:** </span><span class="s2">Define el contrato para dispositivos físicos del cajero.</span>
+
+<span class="s0">**</span><span class="s2">Principios POO Demostrados</span><span class="s0">:**</span>
+<span class="s1">- </span><span class="s2">✅ </span><span class="s0">**</span><span class="s2">Abstracción</span><span class="s0">**: </span><span class="s2">Interfaz con métodos obligatorios</span>
+<span class="s1">- </span><span class="s2">✅ </span><span class="s0">**</span><span class="s2">Polimorfismo</span><span class="s0">**: </span><span class="s2">Implementaciones específicas por dispositivo</span>
+
+<span class="s0">**</span><span class="s2">Métodos obligatorios</span><span class="s0">:**</span>
+<span class="s1">- </span><span class="s2">`initialize</span><span class="s0">()</span><span class="s2">`</span>
+<span class="s1">- </span><span class="s2">`getStatus</span><span class="s0">()</span><span class="s2">`</span>
+<span class="s1">- </span><span class="s2">`isOperational</span><span class="s0">()</span><span class="s2">`</span>
+<span class="s1">- </span><span class="s2">`reset</span><span class="s0">()</span><span class="s2">`</span>
+<span class="s1">- </span><span class="s2">`getDeviceName</span><span class="s0">()</span><span class="s2">`</span>
+
+<span class="s0">**</span><span class="s2">Implementaciones</span><span class="s0">:**</span>
+
+<span class="s1">#### </span><span class="s2">3.1 CardReader </span><span class="s0">(</span><span class="s2">Lector de Tarjetas</span><span class="s0">)</span>
+<span class="s0">**</span><span class="s2">Ubicación</span><span class="s0">:** </span><span class="s2">`co.edu.umanizales.cajero_automatico.model.device.CardReader`</span>
+
+<span class="s0">**</span><span class="s2">Funcionalidad específica</span><span class="s0">:**</span>
+<span class="s1">- </span><span class="s2">Leer tarjetas</span>
+<span class="s1">- </span><span class="s2">Expulsar tarjetas</span>
+<span class="s1">- </span><span class="s2">Retener tarjetas bloqueadas</span>
+<span class="s1">- </span><span class="s2">Control de intentos fallidos</span>
+
+<span class="s1">#### </span><span class="s2">3.2 CashDispenser </span><span class="s0">(</span><span class="s2">Dispensador de Efectivo</span><span class="s0">)</span>
+<span class="s0">**</span><span class="s2">Ubicación</span><span class="s0">:** </span><span class="s2">`co.edu.umanizales.cajero_automatico.model.device.CashDispenser`</span>
+
+<span class="s0">**</span><span class="s2">Funcionalidad específica</span><span class="s0">:**</span>
+<span class="s1">- </span><span class="s2">Inventario de billetes por denominación</span>
+<span class="s1">- </span><span class="s2">Dispensar efectivo</span>
+<span class="s1">- </span><span class="s2">Algoritmo de dispensación</span>
+<span class="s1">- </span><span class="s2">Alertas de efectivo bajo</span>
+
+<span class="s0">**</span><span class="s2">Composición</span><span class="s0">:** </span><span class="s2">Contiene `Map</span><span class="s0">&lt;</span><span class="s2">Integer, Integer</span><span class="s0">&gt;</span><span class="s2">` de billetes</span>
+
+<span class="s1">#### </span><span class="s2">3.3 Screen </span><span class="s0">(</span><span class="s2">Pantalla</span><span class="s0">)</span>
+<span class="s0">**</span><span class="s2">Ubicación</span><span class="s0">:** </span><span class="s2">`co.edu.umanizales.cajero_automatico.model.device.Screen`</span>
+
+<span class="s0">**</span><span class="s2">Funcionalidad específica</span><span class="s0">:**</span>
+<span class="s1">- </span><span class="s2">Mostrar mensajes</span>
+<span class="s1">- </span><span class="s2">Mostrar menús</span>
+<span class="s1">- </span><span class="s2">Mostrar errores</span>
+<span class="s1">- </span><span class="s2">Historial de mensajes</span>
+
+<span class="s1">#### </span><span class="s2">3.4 Printer </span><span class="s0">(</span><span class="s2">Impresora de Comprobantes</span><span class="s0">)</span>
+<span class="s0">**</span><span class="s2">Ubicación</span><span class="s0">:** </span><span class="s2">`co.edu.umanizales.cajero_automatico.model.device.Printer`</span>
+
+<span class="s0">**</span><span class="s2">Funcionalidad específica</span><span class="s0">:**</span>
+<span class="s1">- </span><span class="s2">Imprimir comprobantes</span>
+<span class="s1">- </span><span class="s2">Control de nivel de papel</span>
+<span class="s1">- </span><span class="s2">Formato de recibos</span>
+<span class="s1">- </span><span class="s2">Alertas de papel bajo</span>
+
+<span class="s0">**</span><span class="s2">Asociación</span><span class="s0">:** </span><span class="s2">Trabaja con `Transaction` para imprimir</span>
+
+<span class="s1">---</span>
+
+<span class="s1">### </span><span class="s2">4. Transaction </span><span class="s0">(</span><span class="s2">Clase Base Abstracta</span><span class="s0">)</span>
+<span class="s0">**</span><span class="s2">Ubicación</span><span class="s0">:** </span><span class="s2">`co.edu.umanizales.cajero_automatico.model.transaction.Transaction`</span>
+
+<span class="s0">**</span><span class="s2">Responsabilidad</span><span class="s0">:** </span><span class="s2">Representa una transacción bancaria genérica.</span>
+
+<span class="s0">**</span><span class="s2">Principios POO Demostrados</span><span class="s0">:**</span>
+<span class="s1">- </span><span class="s2">✅ </span><span class="s0">**</span><span class="s2">Encapsulamiento</span><span class="s0">**: </span><span class="s2">Datos de transacción protegidos</span>
+<span class="s1">- </span><span class="s2">✅ </span><span class="s0">**</span><span class="s2">Abstracción</span><span class="s0">**: </span><span class="s2">Métodos abstractos `execute</span><span class="s0">()</span><span class="s2">`, `validate</span><span class="s0">()</span><span class="s2">`, `getTransactionType</span><span class="s0">()</span><span class="s2">`</span>
+<span class="s1">- </span><span class="s2">✅ </span><span class="s0">**</span><span class="s2">Polimorfismo</span><span class="s0">**: </span><span class="s2">Cada tipo de transacción se ejecuta diferente</span>
+
+<span class="s0">**</span><span class="s2">Subclases</span><span class="s0">:**</span>
+
+<span class="s1">#### </span><span class="s2">4.1 WithdrawalTransaction </span><span class="s0">(</span><span class="s2">Retiro</span><span class="s0">)</span>
+<span class="s0">**</span><span class="s2">Ubicación</span><span class="s0">:** </span><span class="s2">`co.edu.umanizales.cajero_automatico.model.transaction.WithdrawalTransaction`</span>
+
+<span class="s0">**</span><span class="s2">Métodos sobreescritos</span><span class="s0">:**</span>
+<span class="s1">- </span><span class="s2">`getTransactionType</span><span class="s0">()</span><span class="s2">` → </span><span class="s0">&quot;</span><span class="s2">RETIRO</span><span class="s0">&quot;</span>
+<span class="s1">- </span><span class="s2">`validate</span><span class="s0">()</span><span class="s2">` → Valida saldo, monto, múltiplo de billetes</span>
+<span class="s1">- </span><span class="s2">`execute</span><span class="s0">()</span><span class="s2">` → Retira de la cuenta</span>
+
+<span class="s0">**</span><span class="s2">Asociación</span><span class="s0">:** </span><span class="s2">Requiere `Account`</span>
+
+<span class="s1">#### </span><span class="s2">4.2 DepositTransaction </span><span class="s0">(</span><span class="s2">Depósito</span><span class="s0">)</span>
+<span class="s0">**</span><span class="s2">Ubicación</span><span class="s0">:** </span><span class="s2">`co.edu.umanizales.cajero_automatico.model.transaction.DepositTransaction`</span>
+
+<span class="s0">**</span><span class="s2">Métodos sobreescritos</span><span class="s0">:**</span>
+<span class="s1">- </span><span class="s2">`getTransactionType</span><span class="s0">()</span><span class="s2">` → </span><span class="s0">&quot;</span><span class="s2">DEPOSITO</span><span class="s0">&quot;</span>
+<span class="s1">- </span><span class="s2">`validate</span><span class="s0">()</span><span class="s2">` → Valida monto positivo</span>
+<span class="s1">- </span><span class="s2">`execute</span><span class="s0">()</span><span class="s2">` → Deposita en la cuenta</span>
+
+<span class="s0">**</span><span class="s2">Asociación</span><span class="s0">:** </span><span class="s2">Requiere `Account`</span>
+
+<span class="s1">#### </span><span class="s2">4.3 TransferTransaction </span><span class="s0">(</span><span class="s2">Transferencia</span><span class="s0">)</span>
+<span class="s0">**</span><span class="s2">Ubicación</span><span class="s0">:** </span><span class="s2">`co.edu.umanizales.cajero_automatico.model.transaction.TransferTransaction`</span>
+
+<span class="s0">**</span><span class="s2">Métodos sobreescritos</span><span class="s0">:**</span>
+<span class="s1">- </span><span class="s2">`getTransactionType</span><span class="s0">()</span><span class="s2">` → </span><span class="s0">&quot;</span><span class="s2">TRANSFERENCIA</span><span class="s0">&quot;</span>
+<span class="s1">- </span><span class="s2">`validate</span><span class="s0">()</span><span class="s2">` → Valida ambas cuentas, saldo suficiente</span>
+<span class="s1">- </span><span class="s2">`execute</span><span class="s0">()</span><span class="s2">` → Retira de origen y deposita en destino</span>
+
+<span class="s0">**</span><span class="s2">Asociación</span><span class="s0">:** </span><span class="s2">Requiere dos `Account` </span><span class="s0">(</span><span class="s2">origen y destino</span><span class="s0">)</span>
+
+<span class="s1">#### </span><span class="s2">4.4 BalanceInquiryTransaction </span><span class="s0">(</span><span class="s2">Consulta de Saldo</span><span class="s0">)</span>
+<span class="s0">**</span><span class="s2">Ubicación</span><span class="s0">:** </span><span class="s2">`co.edu.umanizales.cajero_automatico.model.transaction.BalanceInquiryTransaction`</span>
+
+<span class="s0">**</span><span class="s2">Métodos sobreescritos</span><span class="s0">:**</span>
+<span class="s1">- </span><span class="s2">`getTransactionType</span><span class="s0">()</span><span class="s2">` → </span><span class="s0">&quot;</span><span class="s2">CONSULTA_SALDO</span><span class="s0">&quot;</span>
+<span class="s1">- </span><span class="s2">`validate</span><span class="s0">()</span><span class="s2">` → Valida cuenta activa</span>
+<span class="s1">- </span><span class="s2">`execute</span><span class="s0">()</span><span class="s2">` → Registra consulta</span>
+
+<span class="s0">**</span><span class="s2">Asociación</span><span class="s0">:** </span><span class="s2">Requiere `Account`</span>
+
+<span class="s1">---</span>
+
+<span class="s1">### </span><span class="s2">5. Validator</span><span class="s0">&lt;T&gt; (</span><span class="s2">Interfaz Genérica</span><span class="s0">)</span>
+<span class="s0">**</span><span class="s2">Ubicación</span><span class="s0">:** </span><span class="s2">`co.edu.umanizales.cajero_automatico.validator.Validator`</span>
+
+<span class="s0">**</span><span class="s2">Responsabilidad</span><span class="s0">:** </span><span class="s2">Define el contrato para validadores.</span>
+
+<span class="s0">**</span><span class="s2">Principios POO Demostrados</span><span class="s0">:**</span>
+<span class="s1">- </span><span class="s2">✅ </span><span class="s0">**</span><span class="s2">Abstracción</span><span class="s0">**: </span><span class="s2">Interfaz genérica</span>
+<span class="s1">- </span><span class="s2">✅ </span><span class="s0">**</span><span class="s2">Polimorfismo</span><span class="s0">**: </span><span class="s2">Implementaciones específicas</span>
+<span class="s1">- </span><span class="s2">✅ </span><span class="s0">**</span><span class="s2">Genéricos</span><span class="s0">**: </span><span class="s2">Validator</span><span class="s0">&lt;T&gt;</span>
+
+<span class="s0">**</span><span class="s2">Implementaciones</span><span class="s0">:**</span>
+
+<span class="s1">#### </span><span class="s2">5.1 PinValidator</span>
+<span class="s0">**</span><span class="s2">Ubicación</span><span class="s0">:** </span><span class="s2">`co.edu.umanizales.cajero_automatico.validator.PinValidator`</span>
+
+<span class="s0">**</span><span class="s2">Funcionalidad</span><span class="s0">:**</span>
+<span class="s1">- </span><span class="s2">Validar PIN</span>
+<span class="s1">- </span><span class="s2">Contar intentos fallidos</span>
+<span class="s1">- </span><span class="s2">Bloquear después de N intentos</span>
+<span class="s1">- </span><span class="s2">Bloquear tarjeta automáticamente</span>
+
+<span class="s0">**</span><span class="s2">Asociación</span><span class="s0">:** </span><span class="s2">Puede trabajar con `Card`</span>
+
+<span class="s1">#### </span><span class="s2">5.2 AmountValidator</span>
+<span class="s0">**</span><span class="s2">Ubicación</span><span class="s0">:** </span><span class="s2">`co.edu.umanizales.cajero_automatico.validator.AmountValidator`</span>
+
+<span class="s0">**</span><span class="s2">Funcionalidad</span><span class="s0">:**</span>
+<span class="s1">- </span><span class="s2">Validar monto mínimo/máximo</span>
+<span class="s1">- </span><span class="s2">Validar múltiplo de denominación</span>
+<span class="s1">- </span><span class="s2">Validar contra saldo disponible</span>
+
+<span class="s1">---</span>
+
+<span class="s1">### </span><span class="s2">6. Clases de Soporte</span>
+
+<span class="s1">#### </span><span class="s2">6.1 Card </span><span class="s0">(</span><span class="s2">Tarjeta</span><span class="s0">)</span>
+<span class="s0">**</span><span class="s2">Ubicación</span><span class="s0">:** </span><span class="s2">`co.edu.umanizales.cajero_automatico.model.Card`</span>
+
+<span class="s0">**</span><span class="s2">Responsabilidad</span><span class="s0">:** </span><span class="s2">Representa una tarjeta bancaria.</span>
+
+<span class="s0">**</span><span class="s2">Características</span><span class="s0">:**</span>
+<span class="s1">- </span><span class="s2">Validación de PIN</span>
+<span class="s1">- </span><span class="s2">Estado de bloqueo</span>
+<span class="s1">- </span><span class="s2">Límite diario de retiro</span>
+<span class="s1">- </span><span class="s2">Fecha de expiración</span>
+
+<span class="s0">**</span><span class="s2">Asociación</span><span class="s0">:** </span>
+<span class="s1">- </span><span class="s2">Asociada a `Account`</span>
+<span class="s1">- </span><span class="s2">Asociada a `Customer`</span>
+
+<span class="s1">#### </span><span class="s2">6.2 BankDatabase </span><span class="s0">(</span><span class="s2">Base de Datos del Banco</span><span class="s0">)</span>
+<span class="s0">**</span><span class="s2">Ubicación</span><span class="s0">:** </span><span class="s2">`co.edu.umanizales.cajero_automatico.model.BankDatabase`</span>
+
+<span class="s0">**</span><span class="s2">Responsabilidad</span><span class="s0">:** </span><span class="s2">Almacenar y gestionar todos los datos del banco.</span>
+
+<span class="s0">**</span><span class="s2">Composición/Asociación</span><span class="s0">:**</span>
+<span class="s1">- </span><span class="s2">Contiene `Map</span><span class="s0">&lt;</span><span class="s2">String, Customer</span><span class="s0">&gt;</span><span class="s2">`</span>
+<span class="s1">- </span><span class="s2">Contiene `Map</span><span class="s0">&lt;</span><span class="s2">String, Account</span><span class="s0">&gt;</span><span class="s2">`</span>
+<span class="s1">- </span><span class="s2">Contiene `Map</span><span class="s0">&lt;</span><span class="s2">String, Card</span><span class="s0">&gt;</span><span class="s2">`</span>
+<span class="s1">- </span><span class="s2">Contiene `Map</span><span class="s0">&lt;</span><span class="s2">String, BankEmployee</span><span class="s0">&gt;</span><span class="s2">`</span>
+
+<span class="s0">**</span><span class="s2">Principios POO</span><span class="s0">:**</span>
+<span class="s1">- </span><span class="s2">✅ </span><span class="s0">**</span><span class="s2">Encapsulamiento</span><span class="s0">**: </span><span class="s2">Métodos de acceso controlado</span>
+<span class="s1">- </span><span class="s2">✅ </span><span class="s0">**</span><span class="s2">Singleton Pattern</span><span class="s0">** (</span><span class="s2">implícito en Demo</span><span class="s0">)</span>
+
+<span class="s1">#### </span><span class="s2">6.3 ATM </span><span class="s0">(</span><span class="s2">Cajero Automático - Clase Principal</span><span class="s0">)</span>
+<span class="s0">**</span><span class="s2">Ubicación</span><span class="s0">:** </span><span class="s2">`co.edu.umanizales.cajero_automatico.model.ATM`</span>
+
+<span class="s0">**</span><span class="s2">Responsabilidad</span><span class="s0">:** </span><span class="s2">Coordinar todos los componentes del sistema.</span>
+
+<span class="s0">**</span><span class="s2">Composición </span><span class="s0">(</span><span class="s2">ATM </span><span class="s0">&quot;</span><span class="s2">tiene</span><span class="s0">&quot; </span><span class="s2">estos dispositivos</span><span class="s0">):**</span>
+<span class="s1">- </span><span class="s2">`CardReader`</span>
+<span class="s1">- </span><span class="s2">`CashDispenser`</span>
+<span class="s1">- </span><span class="s2">`Screen`</span>
+<span class="s1">- </span><span class="s2">`Printer`</span>
+
+<span class="s0">**</span><span class="s2">Asociación</span><span class="s0">:**</span>
+<span class="s1">- </span><span class="s2">Asociado a `BankDatabase`</span>
+<span class="s1">- </span><span class="s2">Trabaja con `Card`, `Account`, `Transaction`</span>
+
+<span class="s0">**</span><span class="s2">Principios POO</span><span class="s0">:**</span>
+<span class="s1">- </span><span class="s2">✅ </span><span class="s0">**</span><span class="s2">Composición</span><span class="s0">**: </span><span class="s2">Tiene dispositivos</span>
+<span class="s1">- </span><span class="s2">✅ </span><span class="s0">**</span><span class="s2">Asociación</span><span class="s0">**: </span><span class="s2">Usa base de datos</span>
+<span class="s1">- </span><span class="s2">✅ </span><span class="s0">**</span><span class="s2">Coordinación</span><span class="s0">**: </span><span class="s2">Orquesta todas las operaciones</span>
+
+<span class="s1">---</span>
+
+<span class="s1">## </span><span class="s2">📊 Resumen de Principios POO</span>
+
+<span class="s1">### </span><span class="s2">Herencia</span>
+<span class="s1">| </span><span class="s0">Clase Base </span><span class="s1">| </span><span class="s0">Subclases </span><span class="s1">|</span>
+<span class="s1">|------------|-----------|</span>
+<span class="s1">| </span><span class="s0">Account </span><span class="s1">| </span><span class="s0">CheckingAccount, SavingsAccount </span><span class="s1">|</span>
+<span class="s1">| </span><span class="s0">Person </span><span class="s1">| </span><span class="s0">Customer, BankEmployee </span><span class="s1">|</span>
+<span class="s1">| </span><span class="s0">Transaction </span><span class="s1">| </span><span class="s0">WithdrawalTransaction, DepositTransaction, TransferTransaction, BalanceInquiryTransaction </span><span class="s1">|</span>
+
+<span class="s1">### </span><span class="s2">Implementación de Interfaces</span>
+<span class="s1">| </span><span class="s0">Interfaz </span><span class="s1">| </span><span class="s0">Implementaciones </span><span class="s1">|</span>
+<span class="s1">|----------|------------------|</span>
+<span class="s1">| </span><span class="s0">Device </span><span class="s1">| </span><span class="s0">CardReader, CashDispenser, Screen, Printer </span><span class="s1">|</span>
+<span class="s1">| </span><span class="s0">Validator&lt;T&gt; </span><span class="s1">| </span><span class="s0">PinValidator, AmountValidator </span><span class="s1">|</span>
+
+<span class="s1">### </span><span class="s2">Composición</span>
+<span class="s1">- </span><span class="s0">**</span><span class="s2">ATM</span><span class="s0">** </span><span class="s2">compone</span><span class="s0">: </span><span class="s2">CardReader, CashDispenser, Screen, Printer</span>
+<span class="s1">- </span><span class="s0">**</span><span class="s2">BankDatabase</span><span class="s0">** </span><span class="s2">compone</span><span class="s0">: </span><span class="s2">Múltiples Maps de entidades</span>
+<span class="s1">- </span><span class="s0">**</span><span class="s2">Account</span><span class="s0">** </span><span class="s2">compone</span><span class="s0">: </span><span class="s2">List</span><span class="s0">&lt;Transaction&gt;</span>
+<span class="s1">- </span><span class="s0">**</span><span class="s2">CashDispenser</span><span class="s0">** </span><span class="s2">compone</span><span class="s0">: </span><span class="s2">Map</span><span class="s0">&lt;</span><span class="s2">Integer, Integer</span><span class="s0">&gt; (</span><span class="s2">inventario</span><span class="s0">)</span>
+
+<span class="s1">### </span><span class="s2">Asociación</span>
+<span class="s1">- </span><span class="s0">**</span><span class="s2">Customer</span><span class="s0">** </span><span class="s2">↔ </span><span class="s0">**</span><span class="s2">Account</span><span class="s0">** (</span><span class="s2">1</span><span class="s0">:</span><span class="s2">N</span><span class="s0">)</span>
+<span class="s1">- </span><span class="s0">**</span><span class="s2">Customer</span><span class="s0">** </span><span class="s2">↔ </span><span class="s0">**</span><span class="s2">Card</span><span class="s0">** (</span><span class="s2">1</span><span class="s0">:</span><span class="s2">N</span><span class="s0">)</span>
+<span class="s1">- </span><span class="s0">**</span><span class="s2">Card</span><span class="s0">** </span><span class="s2">↔ </span><span class="s0">**</span><span class="s2">Account</span><span class="s0">** (</span><span class="s2">1</span><span class="s0">:</span><span class="s2">1</span><span class="s0">)</span>
+<span class="s1">- </span><span class="s0">**</span><span class="s2">ATM</span><span class="s0">** </span><span class="s2">↔ </span><span class="s0">**</span><span class="s2">BankDatabase</span><span class="s0">** (</span><span class="s2">1</span><span class="s0">:</span><span class="s2">1</span><span class="s0">)</span>
+<span class="s1">- </span><span class="s0">**</span><span class="s2">Transaction</span><span class="s0">** </span><span class="s2">↔ </span><span class="s0">**</span><span class="s2">Account</span><span class="s0">** (</span><span class="s2">N</span><span class="s0">:</span><span class="s2">1</span><span class="s0">)</span>
+
+<span class="s1">### </span><span class="s2">Encapsulamiento</span>
+<span class="s1">- </span><span class="s2">Todos los atributos son `private` o `protected`</span>
+<span class="s1">- </span><span class="s2">Acceso mediante getters/setters </span><span class="s0">(</span><span class="s2">usando Lombok @Data</span><span class="s0">)</span>
+<span class="s1">- </span><span class="s2">Validaciones internas en métodos</span>
+
+<span class="s1">### </span><span class="s2">Polimorfismo</span>
+<span class="s1">- </span><span class="s2">Métodos abstractos implementados de forma diferente en cada subclase</span>
+<span class="s1">- </span><span class="s2">Interfaz `Device` con comportamientos específicos</span>
+<span class="s1">- </span><span class="s2">`Transaction.execute</span><span class="s0">()</span><span class="s2">` funciona diferente en cada tipo</span>
+
+<span class="s1">### </span><span class="s2">Abstracción</span>
+<span class="s1">- </span><span class="s2">Clases abstractas</span><span class="s0">: </span><span class="s2">Account, Person, Transaction</span>
+<span class="s1">- </span><span class="s2">Interfaces</span><span class="s0">: </span><span class="s2">Device, Validator</span>
+<span class="s1">- </span><span class="s2">Ocultan detalles de implementación</span>
+
+<span class="s1">### </span><span class="s2">Sobreescritura </span><span class="s0">(</span><span class="s2">Override</span><span class="s0">)</span>
+<span class="s1">- </span><span class="s2">Todas las subclases sobrescriben métodos abstractos</span>
+<span class="s1">- </span><span class="s2">CheckingAccount sobrescribe `withdraw</span><span class="s0">()</span><span class="s2">` para permitir sobregiro</span>
+<span class="s1">- </span><span class="s2">SavingsAccount sobrescribe `withdraw</span><span class="s0">()</span><span class="s2">` para limitar retiros</span>
+
+<span class="s1">### </span><span class="s2">Constructores</span>
+<span class="s1">- </span><span class="s2">Cada clase tiene constructores apropiados</span>
+<span class="s1">- </span><span class="s2">Constructores con parámetros y sin parámetros</span>
+<span class="s1">- </span><span class="s2">Inicialización de estado en constructores</span>
+
+<span class="s1">### </span><span class="s2">Modularidad</span>
+<span class="s1">- </span><span class="s2">Organización en paquetes</span><span class="s0">:</span>
+  <span class="s1">- </span><span class="s2">`model/` - Modelos de dominio</span>
+  <span class="s1">- </span><span class="s2">`model/account/` - Jerarquía de cuentas</span>
+  <span class="s1">- </span><span class="s2">`model/person/` - Jerarquía de personas</span>
+  <span class="s1">- </span><span class="s2">`model/device/` - Dispositivos del cajero</span>
+  <span class="s1">- </span><span class="s2">`model/transaction/` - Jerarquía de transacciones</span>
+  <span class="s1">- </span><span class="s2">`validator/` - Validadores</span>
+  <span class="s1">- </span><span class="s2">`controller/` - Controladores REST</span>
+  <span class="s1">- </span><span class="s2">`service/` - Servicios de negocio</span>
+  <span class="s1">- </span><span class="s2">`dto/` - Data Transfer Objects</span>
+
+<span class="s1">---</span>
+
+<span class="s1">## </span><span class="s2">🎯 Total de Clases Implementadas</span>
+
+<span class="s1">### </span><span class="s2">Clases Base </span><span class="s0">(</span><span class="s2">5</span><span class="s0">)</span>
+<span class="s1">1. </span><span class="s2">Account </span><span class="s0">(</span><span class="s2">abstracta</span><span class="s0">)</span>
+<span class="s1">2. </span><span class="s2">Person </span><span class="s0">(</span><span class="s2">abstracta</span><span class="s0">)</span>
+<span class="s1">3. </span><span class="s2">Transaction </span><span class="s0">(</span><span class="s2">abstracta</span><span class="s0">)</span>
+<span class="s1">4. </span><span class="s2">Device </span><span class="s0">(</span><span class="s2">interfaz</span><span class="s0">)</span>
+<span class="s1">5. </span><span class="s2">Validator</span><span class="s0">&lt;T&gt; (</span><span class="s2">interfaz</span><span class="s0">)</span>
+
+<span class="s1">### </span><span class="s2">Clases Derivadas </span><span class="s0">(</span><span class="s2">11</span><span class="s0">)</span>
+<span class="s1">1. </span><span class="s2">CheckingAccount</span>
+<span class="s1">2. </span><span class="s2">SavingsAccount</span>
+<span class="s1">3. </span><span class="s2">Customer</span>
+<span class="s1">4. </span><span class="s2">BankEmployee</span>
+<span class="s1">5. </span><span class="s2">CardReader</span>
+<span class="s1">6. </span><span class="s2">CashDispenser</span>
+<span class="s1">7. </span><span class="s2">Screen</span>
+<span class="s1">8. </span><span class="s2">Printer</span>
+<span class="s1">9. </span><span class="s2">WithdrawalTransaction</span>
+<span class="s1">10. </span><span class="s2">DepositTransaction</span>
+<span class="s1">11. </span><span class="s2">TransferTransaction</span>
+<span class="s1">12. </span><span class="s2">BalanceInquiryTransaction</span>
+<span class="s1">13. </span><span class="s2">PinValidator</span>
+<span class="s1">14. </span><span class="s2">AmountValidator</span>
+
+<span class="s1">### </span><span class="s2">Clases de Soporte </span><span class="s0">(</span><span class="s2">3</span><span class="s0">)</span>
+<span class="s1">1. </span><span class="s2">Card</span>
+<span class="s1">2. </span><span class="s2">BankDatabase</span>
+<span class="s1">3. </span><span class="s2">ATM</span>
+
+<span class="s1">### </span><span class="s2">Clases REST API </span><span class="s0">(</span><span class="s2">7</span><span class="s0">)</span>
+<span class="s1">1. </span><span class="s2">CajeroController</span>
+<span class="s1">2. </span><span class="s2">CuentaController</span>
+<span class="s1">3. </span><span class="s2">CuentaService</span>
+<span class="s1">4. </span><span class="s2">Varias DTO classes</span>
+
+<span class="s0">**</span><span class="s2">TOTAL</span><span class="s0">: </span><span class="s2">26+ clases</span><span class="s0">**</span>
+
+<span class="s1">---</span>
+
+<span class="s1">## </span><span class="s2">✅ Cumplimiento de Requisitos</span>
+
+<span class="s1">| </span><span class="s0">Requisito </span><span class="s1">| </span><span class="s0">Estado </span><span class="s1">| </span><span class="s0">Evidencia </span><span class="s1">|</span>
+<span class="s1">|-----------|--------|-----------|</span>
+<span class="s1">| </span><span class="s0">Mínimo 10 clases </span><span class="s1">| </span><span class="s0">✅ </span><span class="s1">| </span><span class="s0">26+ clases </span><span class="s1">|</span>
+<span class="s1">| </span><span class="s0">Herencia </span><span class="s1">| </span><span class="s0">✅ </span><span class="s1">| </span><span class="s0">3 jerarquías completas </span><span class="s1">|</span>
+<span class="s1">| </span><span class="s0">Encapsulamiento </span><span class="s1">| </span><span class="s0">✅ </span><span class="s1">| </span><span class="s0">Todos los atributos protegidos </span><span class="s1">|</span>
+<span class="s1">| </span><span class="s0">Polimorfismo </span><span class="s1">| </span><span class="s0">✅ </span><span class="s1">| </span><span class="s0">Métodos abstractos/interfaz </span><span class="s1">|</span>
+<span class="s1">| </span><span class="s0">Constructores </span><span class="s1">| </span><span class="s0">✅ </span><span class="s1">| </span><span class="s0">En todas las clases </span><span class="s1">|</span>
+<span class="s1">| </span><span class="s0">Getters/Setters </span><span class="s1">| </span><span class="s0">✅ </span><span class="s1">| </span><span class="s0">Lombok @Data </span><span class="s1">|</span>
+<span class="s1">| </span><span class="s0">Composición </span><span class="s1">| </span><span class="s0">✅ </span><span class="s1">| </span><span class="s0">ATM tiene dispositivos </span><span class="s1">|</span>
+<span class="s1">| </span><span class="s0">Asociación </span><span class="s1">| </span><span class="s0">✅ </span><span class="s1">| </span><span class="s0">Customer-Account-Card </span><span class="s1">|</span>
+<span class="s1">| </span><span class="s0">Sobreescritura </span><span class="s1">| </span><span class="s0">✅ </span><span class="s1">| </span><span class="s0">Override en todas las subclases </span><span class="s1">|</span>
+<span class="s1">| </span><span class="s0">Modularidad </span><span class="s1">| </span><span class="s0">✅ </span><span class="s1">| </span><span class="s0">Organizado en paquetes </span><span class="s1">|</span>
+<span class="s1">| </span><span class="s0">Manejo de errores </span><span class="s1">| </span><span class="s0">✅ </span><span class="s1">| </span><span class="s0">Validaciones y excepciones </span><span class="s1">|</span>
+<span class="s1">| </span><span class="s0">Dataset de ejemplo </span><span class="s1">| </span><span class="s0">✅ </span><span class="s1">| </span><span class="s0">BankDatabase inicializa datos </span><span class="s1">|</span>
+<span class="s1">| </span><span class="s0">Demo ejecutable </span><span class="s1">| </span><span class="s0">✅ </span><span class="s1">| </span><span class="s0">Demo.java completo </span><span class="s1">|</span>
+<span class="s1">| </span><span class="s0">Documentación </span><span class="s1">| </span><span class="s0">✅ </span><span class="s1">| </span><span class="s0">README.md y este documento </span><span class="s1">|</span>
+
+<span class="s1">---</span>
+
+<span class="s1">## </span><span class="s2">🚀 Compilación y Ejecución</span>
+
+<span class="s1">### </span><span class="s2">Con Maven </span><span class="s0">(</span><span class="s2">Recomendado</span><span class="s0">):</span>
+<span class="s1">```</span><span class="s3">bash</span>
+<span class="s4"># Compilar</span>
+<span class="s4">mvnw clean compile</span>
+
+<span class="s4"># Ejecutar Demo</span>
+<span class="s4">mvnw exec:java -Dexec.mainClass=&quot;co.edu.umanizales.cajero_automatico.Demo&quot;</span>
+
+<span class="s4"># Ejecutar API REST</span>
+<span class="s4">mvnw spring-boot:run</span>
+<span class="s1">```</span>
+
+<span class="s1">### </span><span class="s2">Con Java puro</span><span class="s0">:</span>
+<span class="s1">```</span><span class="s3">bash</span>
+<span class="s4"># Compilar (desde raíz del proyecto)</span>
+<span class="s4">javac -d target/classes src/main/java/co/edu/umanizales/cajero_automatico/**/*.java</span>
+
+<span class="s4"># Ejecutar Demo</span>
+<span class="s4">java -cp target/classes co.edu.umanizales.cajero_automatico.Demo</span>
+<span class="s1">```</span>
+
+<span class="s1">---</span>
+
+<span class="s1">## </span><span class="s2">📝 Casos de Uso Implementados</span>
+
+<span class="s1">1. </span><span class="s2">✅ Inserción de tarjeta y validación de PIN</span>
+<span class="s1">2. </span><span class="s2">✅ Bloqueo de tarjeta tras N intentos fallidos</span>
+<span class="s1">3. </span><span class="s2">✅ Consulta de saldo</span>
+<span class="s1">4. </span><span class="s2">✅ Retiro de efectivo</span>
+<span class="s1">5. </span><span class="s2">✅ Validación de fondos insuficientes</span>
+<span class="s1">6. </span><span class="s2">✅ Depósito de efectivo</span>
+<span class="s1">7. </span><span class="s2">✅ Transferencia entre cuentas</span>
+<span class="s1">8. </span><span class="s2">✅ Emisión de comprobantes</span>
+<span class="s1">9. </span><span class="s2">✅ Reposición de efectivo </span><span class="s0">(</span><span class="s2">operación administrativa</span><span class="s0">)</span>
+<span class="s1">10. </span><span class="s2">✅ Historial de transacciones</span>
+<span class="s1">11. </span><span class="s2">✅ Validación de montos </span><span class="s0">(</span><span class="s2">mínimo, máximo, múltiplo</span><span class="s0">)</span>
+<span class="s1">12. </span><span class="s2">✅ Límites diarios de retiro</span>
+<span class="s1">13. </span><span class="s2">✅ Comportamiento diferenciado por tipo de cuenta</span>
+
+<span class="s1">---</span>
+
+<span class="s0">**</span><span class="s2">Autor</span><span class="s0">:** </span><span class="s2">Sistema de Cajero Automático  </span>
+<span class="s0">**</span><span class="s2">Materia</span><span class="s0">:** </span><span class="s2">Programación Orientada a Objetos  </span>
+<span class="s0">**</span><span class="s2">Fecha</span><span class="s0">:** </span><span class="s2">Octubre 2025</span>
+</pre>
+</body>
+</html>

@@ -1,0 +1,462 @@
+<html>
+<head>
+<title>RESUMEN_EJECUTIVO.md</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #6aab73;}
+.s4 { color: #c77dbb; font-style: italic;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+RESUMEN_EJECUTIVO.md</font>
+</center></td></tr></table>
+<pre><span class="s0"># </span><span class="s2">📊 Resumen Ejecutivo - Sistema de Cajero Automático</span>
+
+<span class="s0">## </span><span class="s2">🎯 Cumplimiento del Enunciado</span>
+
+<span class="s0">### </span><span class="s2">✅ Requisitos Técnicos Cumplidos</span>
+
+<span class="s0">| </span><span class="s1">Requisito </span><span class="s0">| </span><span class="s1">Estado </span><span class="s0">| </span><span class="s1">Evidencia </span><span class="s0">|</span>
+<span class="s0">|-----------|--------|-----------|</span>
+<span class="s0">| </span><span class="s1">Implementado en Java </span><span class="s0">| </span><span class="s1">✅ </span><span class="s0">| </span><span class="s1">Todo el código en Java 17 </span><span class="s0">|</span>
+<span class="s0">| </span><span class="s1">Mínimo 10 clases </span><span class="s0">| </span><span class="s1">✅ </span><span class="s0">| </span><span class="s1">**26+ clases** implementadas </span><span class="s0">|</span>
+<span class="s0">| </span><span class="s1">Herencia </span><span class="s0">| </span><span class="s1">✅ </span><span class="s0">| </span><span class="s1">3 jerarquías: Account, Person, Transaction </span><span class="s0">|</span>
+<span class="s0">| </span><span class="s1">Encapsulamiento </span><span class="s0">| </span><span class="s1">✅ </span><span class="s0">| </span><span class="s1">Atributos privados/protegidos + getters/setters </span><span class="s0">|</span>
+<span class="s0">| </span><span class="s1">Polimorfismo </span><span class="s0">| </span><span class="s1">✅ </span><span class="s0">| </span><span class="s1">Métodos abstractos y sobrescritos </span><span class="s0">|</span>
+<span class="s0">| </span><span class="s1">Constructores </span><span class="s0">| </span><span class="s1">✅ </span><span class="s0">| </span><span class="s1">En todas las clases </span><span class="s0">|</span>
+<span class="s0">| </span><span class="s1">Getters/Setters </span><span class="s0">| </span><span class="s1">✅ </span><span class="s0">| </span><span class="s1">Lombok @Data </span><span class="s0">|</span>
+<span class="s0">| </span><span class="s1">Composición </span><span class="s0">| </span><span class="s1">✅ </span><span class="s0">| </span><span class="s1">ATM compone dispositivos </span><span class="s0">|</span>
+<span class="s0">| </span><span class="s1">Asociación </span><span class="s0">| </span><span class="s1">✅ </span><span class="s0">| </span><span class="s1">Customer-Account-Card </span><span class="s0">|</span>
+<span class="s0">| </span><span class="s1">Sobreescritura </span><span class="s0">| </span><span class="s1">✅ </span><span class="s0">| </span><span class="s1">Override en todas las subclases </span><span class="s0">|</span>
+<span class="s0">| </span><span class="s1">Modularidad </span><span class="s0">| </span><span class="s1">✅ </span><span class="s0">| </span><span class="s1">8 paquetes organizados </span><span class="s0">|</span>
+<span class="s0">| </span><span class="s1">Manejo de errores </span><span class="s0">| </span><span class="s1">✅ </span><span class="s0">| </span><span class="s1">Validaciones y excepciones </span><span class="s0">|</span>
+<span class="s0">| </span><span class="s1">Dataset de ejemplo </span><span class="s0">| </span><span class="s1">✅ </span><span class="s0">| </span><span class="s1">BankDatabase con datos de prueba </span><span class="s0">|</span>
+<span class="s0">| </span><span class="s1">Main/Demo </span><span class="s0">| </span><span class="s1">✅ </span><span class="s0">| </span><span class="s1">Demo.java con 10 escenarios </span><span class="s0">|</span>
+<span class="s0">| </span><span class="s1">Documentación </span><span class="s0">| </span><span class="s1">✅ </span><span class="s0">| </span><span class="s1">4 archivos .md completos </span><span class="s0">|</span>
+<span class="s0">| </span><span class="s1">Pruebas opcionales </span><span class="s0">| </span><span class="s1">✅ </span><span class="s0">| </span><span class="s1">JUnit tests implementados </span><span class="s0">|</span>
+
+<span class="s0">---</span>
+
+<span class="s0">## </span><span class="s2">📦 Inventario de Clases</span>
+
+<span class="s0">### </span><span class="s2">🏗️ Clases Base Obligatorias</span>
+
+<span class="s0">#### </span><span class="s2">1️⃣ Account </span><span class="s1">(</span><span class="s2">Clase Base Abstracta</span><span class="s1">)</span>
+<span class="s1">**</span><span class="s2">Archivo</span><span class="s1">:** </span><span class="s2">`src/main/java/co/edu/umanizales/cajero_automatico/model/account/Account.java`</span>
+
+<span class="s1">**</span><span class="s2">Subclases</span><span class="s1">:**</span>
+<span class="s0">- </span><span class="s2">✅ `CheckingAccount` </span><span class="s1">(</span><span class="s2">Cuenta Corriente</span><span class="s1">) </span><span class="s2">- Con sobregiro</span>
+<span class="s0">- </span><span class="s2">✅ `SavingsAccount` </span><span class="s1">(</span><span class="s2">Cuenta de Ahorros</span><span class="s1">) </span><span class="s2">- Con intereses</span>
+
+<span class="s1">**</span><span class="s2">Responsabilidad</span><span class="s1">:** </span><span class="s2">Gestión de balance, depósitos, retiros, transacciones</span>
+
+<span class="s1">**</span><span class="s2">Métodos abstractos</span><span class="s1">:**</span>
+<span class="s0">- </span><span class="s2">`getAccountType</span><span class="s1">()</span><span class="s2">` - Polimorfismo</span>
+<span class="s0">- </span><span class="s2">`calculateFees</span><span class="s1">()</span><span class="s2">` - Cálculo diferente por tipo</span>
+
+<span class="s0">---</span>
+
+<span class="s0">#### </span><span class="s2">2️⃣ Person </span><span class="s1">(</span><span class="s2">Clase Base Abstracta</span><span class="s1">)</span>
+<span class="s1">**</span><span class="s2">Archivo</span><span class="s1">:** </span><span class="s2">`src/main/java/co/edu/umanizales/cajero_automatico/model/person/Person.java`</span>
+
+<span class="s1">**</span><span class="s2">Subclases</span><span class="s1">:**</span>
+<span class="s0">- </span><span class="s2">✅ `Customer` </span><span class="s1">(</span><span class="s2">Cliente</span><span class="s1">) </span><span class="s2">- Con cuentas asociadas</span>
+<span class="s0">- </span><span class="s2">✅ `BankEmployee` </span><span class="s1">(</span><span class="s2">Empleado</span><span class="s1">) </span><span class="s2">- Con permisos administrativos</span>
+
+<span class="s1">**</span><span class="s2">Responsabilidad</span><span class="s1">:** </span><span class="s2">Datos personales, roles en el sistema</span>
+
+<span class="s1">**</span><span class="s2">Métodos abstractos</span><span class="s1">:**</span>
+<span class="s0">- </span><span class="s2">`getRole</span><span class="s1">()</span><span class="s2">` - Polimorfismo</span>
+<span class="s0">- </span><span class="s2">`getSpecificInfo</span><span class="s1">()</span><span class="s2">` - Información específica</span>
+
+<span class="s0">---</span>
+
+<span class="s0">#### </span><span class="s2">3️⃣ Device </span><span class="s1">(</span><span class="s2">Interfaz</span><span class="s1">)</span>
+<span class="s1">**</span><span class="s2">Archivo</span><span class="s1">:** </span><span class="s2">`src/main/java/co/edu/umanizales/cajero_automatico/model/device/Device.java`</span>
+
+<span class="s1">**</span><span class="s2">Implementaciones</span><span class="s1">:**</span>
+<span class="s0">- </span><span class="s2">✅ `CardReader` - Lector de tarjetas</span>
+<span class="s0">- </span><span class="s2">✅ `CashDispenser` - Dispensador de efectivo</span>
+<span class="s0">- </span><span class="s2">✅ `Screen` - Pantalla</span>
+<span class="s0">- </span><span class="s2">✅ `Printer` - Impresora de comprobantes</span>
+
+<span class="s1">**</span><span class="s2">Responsabilidad</span><span class="s1">:** </span><span class="s2">Componentes físicos del cajero</span>
+
+<span class="s1">**</span><span class="s2">Métodos obligatorios</span><span class="s1">:**</span>
+<span class="s0">- </span><span class="s2">`initialize</span><span class="s1">()</span><span class="s2">`, `getStatus</span><span class="s1">()</span><span class="s2">`, `isOperational</span><span class="s1">()</span><span class="s2">`, `reset</span><span class="s1">()</span><span class="s2">`, `getDeviceName</span><span class="s1">()</span><span class="s2">`</span>
+
+<span class="s0">---</span>
+
+<span class="s0">#### </span><span class="s2">4️⃣ Transaction </span><span class="s1">(</span><span class="s2">Clase Base Abstracta</span><span class="s1">)</span>
+<span class="s1">**</span><span class="s2">Archivo</span><span class="s1">:** </span><span class="s2">`src/main/java/co/edu/umanizales/cajero_automatico/model/transaction/Transaction.java`</span>
+
+<span class="s1">**</span><span class="s2">Subclases</span><span class="s1">:**</span>
+<span class="s0">- </span><span class="s2">✅ `WithdrawalTransaction` - Retiro</span>
+<span class="s0">- </span><span class="s2">✅ `DepositTransaction` - Depósito</span>
+<span class="s0">- </span><span class="s2">✅ `TransferTransaction` - Transferencia</span>
+<span class="s0">- </span><span class="s2">✅ `BalanceInquiryTransaction` - Consulta de saldo</span>
+
+<span class="s1">**</span><span class="s2">Responsabilidad</span><span class="s1">:** </span><span class="s2">Transacciones bancarias</span>
+
+<span class="s1">**</span><span class="s2">Métodos abstractos</span><span class="s1">:**</span>
+<span class="s0">- </span><span class="s2">`execute</span><span class="s1">()</span><span class="s2">` - Polimorfismo en ejecución</span>
+<span class="s0">- </span><span class="s2">`validate</span><span class="s1">()</span><span class="s2">` - Validación específica</span>
+<span class="s0">- </span><span class="s2">`getTransactionType</span><span class="s1">()</span><span class="s2">` - Tipo de transacción</span>
+
+<span class="s0">---</span>
+
+<span class="s0">#### </span><span class="s2">5️⃣ Validator</span><span class="s1">&lt;T&gt; (</span><span class="s2">Interfaz Genérica</span><span class="s1">)</span>
+<span class="s1">**</span><span class="s2">Archivo</span><span class="s1">:** </span><span class="s2">`src/main/java/co/edu/umanizales/cajero_automatico/validator/Validator.java`</span>
+
+<span class="s1">**</span><span class="s2">Implementaciones</span><span class="s1">:**</span>
+<span class="s0">- </span><span class="s2">✅ `PinValidator` - Validación de PIN con bloqueo</span>
+<span class="s0">- </span><span class="s2">✅ `AmountValidator` - Validación de montos</span>
+
+<span class="s1">**</span><span class="s2">Responsabilidad</span><span class="s1">:** </span><span class="s2">Reglas de validación</span>
+
+<span class="s1">**</span><span class="s2">Métodos obligatorios</span><span class="s1">:**</span>
+<span class="s0">- </span><span class="s2">`validate</span><span class="s1">()</span><span class="s2">`, `getErrorMessage</span><span class="s1">()</span><span class="s2">`, `reset</span><span class="s1">()</span><span class="s2">`</span>
+
+<span class="s0">---</span>
+
+<span class="s0">### </span><span class="s2">🔧 Clases de Soporte </span><span class="s1">(</span><span class="s2">Obligatorias</span><span class="s1">)</span>
+
+<span class="s0">#### </span><span class="s2">6️⃣ Card</span>
+<span class="s1">**</span><span class="s2">Archivo</span><span class="s1">:** </span><span class="s2">`src/main/java/co/edu/umanizales/cajero_automatico/model/Card.java`</span>
+
+<span class="s1">**</span><span class="s2">Responsabilidad</span><span class="s1">:** </span><span class="s2">Tarjeta bancaria con PIN, límites, bloqueo</span>
+
+<span class="s1">**</span><span class="s2">Características</span><span class="s1">:**</span>
+<span class="s0">- </span><span class="s2">Validación de PIN</span>
+<span class="s0">- </span><span class="s2">Bloqueo/desbloqueo</span>
+<span class="s0">- </span><span class="s2">Límites diarios</span>
+<span class="s0">- </span><span class="s2">Fecha de expiración</span>
+
+<span class="s0">---</span>
+
+<span class="s0">#### </span><span class="s2">7️⃣ BankDatabase</span>
+<span class="s1">**</span><span class="s2">Archivo</span><span class="s1">:** </span><span class="s2">`src/main/java/co/edu/umanizales/cajero_automatico/model/BankDatabase.java`</span>
+
+<span class="s1">**</span><span class="s2">Responsabilidad</span><span class="s1">:** </span><span class="s2">Base de datos del banco</span>
+
+<span class="s1">**</span><span class="s2">Contiene</span><span class="s1">:**</span>
+<span class="s0">- </span><span class="s2">Map</span><span class="s1">&lt;</span><span class="s2">String, Customer</span><span class="s1">&gt;</span>
+<span class="s0">- </span><span class="s2">Map</span><span class="s1">&lt;</span><span class="s2">String, Account</span><span class="s1">&gt;</span>
+<span class="s0">- </span><span class="s2">Map</span><span class="s1">&lt;</span><span class="s2">String, Card</span><span class="s1">&gt;</span>
+<span class="s0">- </span><span class="s2">Map</span><span class="s1">&lt;</span><span class="s2">String, BankEmployee</span><span class="s1">&gt;</span>
+
+<span class="s0">---</span>
+
+<span class="s0">#### </span><span class="s2">8️⃣ ATM </span><span class="s1">(</span><span class="s2">Clase Principal</span><span class="s1">)</span>
+<span class="s1">**</span><span class="s2">Archivo</span><span class="s1">:** </span><span class="s2">`src/main/java/co/edu/umanizales/cajero_automatico/model/ATM.java`</span>
+
+<span class="s1">**</span><span class="s2">Responsabilidad</span><span class="s1">:** </span><span class="s2">Controlador principal del cajero</span>
+
+<span class="s1">**</span><span class="s2">Composición </span><span class="s1">(</span><span class="s2">ATM </span><span class="s1">&quot;</span><span class="s2">tiene</span><span class="s1">&quot;):**</span>
+<span class="s0">- </span><span class="s2">CardReader</span>
+<span class="s0">- </span><span class="s2">CashDispenser</span>
+<span class="s0">- </span><span class="s2">Screen</span>
+<span class="s0">- </span><span class="s2">Printer</span>
+
+<span class="s1">**</span><span class="s2">Asociación</span><span class="s1">:**</span>
+<span class="s0">- </span><span class="s2">BankDatabase</span>
+
+<span class="s0">---</span>
+
+<span class="s0">## </span><span class="s2">🎬 Casos de Uso Implementados</span>
+
+<span class="s0">### </span><span class="s2">✅ Todos los Casos Obligatorios</span>
+
+<span class="s0">1. </span><span class="s1">**</span><span class="s2">Inserción de tarjeta → validación de PIN</span><span class="s1">**</span>
+   <span class="s0">- </span><span class="s2">✅ Bloqueo tras 3 intentos fallidos</span>
+   <span class="s0">- </span><span class="s2">✅ Retención de tarjeta bloqueada</span>
+
+<span class="s0">2. </span><span class="s1">**</span><span class="s2">Consulta de saldo</span><span class="s1">**</span>
+   <span class="s0">- </span><span class="s2">✅ Validación de PIN</span>
+   <span class="s0">- </span><span class="s2">✅ Registro de transacción</span>
+
+<span class="s0">3. </span><span class="s1">**</span><span class="s2">Retiro de efectivo</span><span class="s1">**</span>
+   <span class="s0">- </span><span class="s2">✅ Verificación de saldo</span>
+   <span class="s0">- </span><span class="s2">✅ Verificación de efectivo en cajero</span>
+   <span class="s0">- </span><span class="s2">✅ Actualización de inventario</span>
+   <span class="s0">- </span><span class="s2">✅ Límites de monto y diarios</span>
+
+<span class="s0">4. </span><span class="s1">**</span><span class="s2">Depósito</span><span class="s1">**</span>
+   <span class="s0">- </span><span class="s2">✅ Simulación de depósito</span>
+   <span class="s0">- </span><span class="s2">✅ Acreditación en cuenta</span>
+
+<span class="s0">5. </span><span class="s1">**</span><span class="s2">Transferencia entre cuentas</span><span class="s1">**</span>
+   <span class="s0">- </span><span class="s2">✅ Misma o diferente titularidad</span>
+   <span class="s0">- </span><span class="s2">✅ Validación de ambas cuentas</span>
+
+<span class="s0">6. </span><span class="s1">**</span><span class="s2">Emisión/registro de comprobantes</span><span class="s1">**</span>
+   <span class="s0">- </span><span class="s2">✅ Printer con formato de recibo</span>
+   <span class="s0">- </span><span class="s2">✅ Control de papel</span>
+
+<span class="s0">7. </span><span class="s1">**</span><span class="s2">Reposición de efectivo</span><span class="s1">**</span>
+   <span class="s0">- </span><span class="s2">✅ Operación administrativa</span>
+   <span class="s0">- </span><span class="s2">✅ Validación de permisos</span>
+
+<span class="s0">8. </span><span class="s1">**</span><span class="s2">Historial de transacciones</span><span class="s1">**</span>
+   <span class="s0">- </span><span class="s2">✅ Por cuenta</span>
+   <span class="s0">- </span><span class="s2">✅ Todos los tipos de transacción</span>
+
+<span class="s0">9. </span><span class="s1">**</span><span class="s2">Mensajes de error claros</span><span class="s1">**</span>
+   <span class="s0">- </span><span class="s2">✅ Validaciones descriptivas</span>
+   <span class="s0">- </span><span class="s2">✅ Manejo de excepciones</span>
+
+<span class="s0">---</span>
+
+<span class="s0">## </span><span class="s2">📐 Principios POO Aplicados</span>
+
+<span class="s0">### </span><span class="s2">1. Herencia ✅</span>
+<span class="s0">```</span>
+<span class="s3">Account</span>
+<span class="s3">├── CheckingAccount</span>
+<span class="s3">└── SavingsAccount</span>
+
+<span class="s3">Person</span>
+<span class="s3">├── Customer</span>
+<span class="s3">└── BankEmployee</span>
+
+<span class="s3">Transaction</span>
+<span class="s3">├── WithdrawalTransaction</span>
+<span class="s3">├── DepositTransaction</span>
+<span class="s3">├── TransferTransaction</span>
+<span class="s3">└── BalanceInquiryTransaction</span>
+<span class="s0">```</span>
+
+<span class="s0">### </span><span class="s2">2. Polimorfismo ✅</span>
+<span class="s0">- </span><span class="s2">Métodos abstractos implementados diferente en cada subclase</span>
+<span class="s0">- </span><span class="s2">`Account.calculateFees</span><span class="s1">()</span><span class="s2">` → Diferente en Checking vs Savings</span>
+<span class="s0">- </span><span class="s2">`Transaction.execute</span><span class="s1">()</span><span class="s2">` → Diferente para cada tipo</span>
+<span class="s0">- </span><span class="s2">`Person.getRole</span><span class="s1">()</span><span class="s2">` → Diferente para Customer vs Employee</span>
+
+<span class="s0">### </span><span class="s2">3. Encapsulamiento ✅</span>
+<span class="s0">- </span><span class="s2">Todos los atributos `private` o `protected`</span>
+<span class="s0">- </span><span class="s2">Acceso mediante getters/setters </span><span class="s1">(</span><span class="s2">Lombok @Data</span><span class="s1">)</span>
+<span class="s0">- </span><span class="s2">Validaciones internas en métodos</span>
+
+<span class="s0">### </span><span class="s2">4. Abstracción ✅</span>
+<span class="s0">- </span><span class="s2">Clases abstractas</span><span class="s1">: </span><span class="s2">Account, Person, Transaction</span>
+<span class="s0">- </span><span class="s2">Interfaces</span><span class="s1">: </span><span class="s2">Device, Validator</span>
+<span class="s0">- </span><span class="s2">Ocultan detalles de implementación</span>
+
+<span class="s0">### </span><span class="s2">5. Composición ✅</span>
+<span class="s0">```</span>
+<span class="s3">ATM compone:</span>
+<span class="s3">├── CardReader</span>
+<span class="s3">├── CashDispenser</span>
+<span class="s3">├── Screen</span>
+<span class="s3">└── Printer</span>
+<span class="s0">```</span>
+
+<span class="s0">### </span><span class="s2">6. Asociación ✅</span>
+<span class="s0">```</span>
+<span class="s3">Customer 1:N Account</span>
+<span class="s3">Account 1:1 Card</span>
+<span class="s3">Account 1:N Transaction</span>
+<span class="s3">ATM 1:1 BankDatabase</span>
+<span class="s0">```</span>
+
+<span class="s0">### </span><span class="s2">7. Sobreescritura </span><span class="s1">(</span><span class="s2">Override</span><span class="s1">) </span><span class="s2">✅</span>
+<span class="s0">- </span><span class="s2">CheckingAccount.withdraw</span><span class="s1">() </span><span class="s2">→ Permite sobregiro</span>
+<span class="s0">- </span><span class="s2">SavingsAccount.withdraw</span><span class="s1">() </span><span class="s2">→ Valida límite de retiros</span>
+<span class="s0">- </span><span class="s2">Todas las subclases sobrescriben métodos abstractos</span>
+
+<span class="s0">### </span><span class="s2">8. Constructores ✅</span>
+<span class="s0">- </span><span class="s2">Constructores parametrizados en todas las clases</span>
+<span class="s0">- </span><span class="s2">Inicialización adecuada de estado</span>
+<span class="s0">- </span><span class="s2">Uso de super</span><span class="s1">() </span><span class="s2">en subclases</span>
+
+<span class="s0">### </span><span class="s2">9. Modularidad ✅</span>
+<span class="s0">```</span>
+<span class="s3">co.edu.umanizales.cajero_automatico/</span>
+<span class="s3">├── model/</span>
+<span class="s3">│   ├── account/</span>
+<span class="s3">│   ├── person/</span>
+<span class="s3">│   ├── device/</span>
+<span class="s3">│   └── transaction/</span>
+<span class="s3">├── validator/</span>
+<span class="s3">├── controller/</span>
+<span class="s3">├── service/</span>
+<span class="s3">└── dto/</span>
+<span class="s0">```</span>
+
+<span class="s0">---</span>
+
+<span class="s0">## </span><span class="s2">📊 Estadísticas del Proyecto</span>
+
+<span class="s0">| </span><span class="s1">Métrica </span><span class="s0">| </span><span class="s1">Valor </span><span class="s0">|</span>
+<span class="s0">|---------|-------|</span>
+<span class="s0">| </span><span class="s1">**Total de Clases** </span><span class="s0">| </span><span class="s1">26+ </span><span class="s0">|</span>
+<span class="s0">| </span><span class="s1">**Clases Base** </span><span class="s0">| </span><span class="s1">5 </span><span class="s0">|</span>
+<span class="s0">| </span><span class="s1">**Clases Derivadas** </span><span class="s0">| </span><span class="s1">14 </span><span class="s0">|</span>
+<span class="s0">| </span><span class="s1">**Clases de Soporte** </span><span class="s0">| </span><span class="s1">7+ </span><span class="s0">|</span>
+<span class="s0">| </span><span class="s1">**Paquetes** </span><span class="s0">| </span><span class="s1">8 </span><span class="s0">|</span>
+<span class="s0">| </span><span class="s1">**Interfaces** </span><span class="s0">| </span><span class="s1">2 </span><span class="s0">|</span>
+<span class="s0">| </span><span class="s1">**Clases Abstractas** </span><span class="s0">| </span><span class="s1">3 </span><span class="s0">|</span>
+<span class="s0">| </span><span class="s1">**Líneas de Código** </span><span class="s0">| </span><span class="s1">~3,500 </span><span class="s0">|</span>
+<span class="s0">| </span><span class="s1">**Archivos de Documentación** </span><span class="s0">| </span><span class="s1">4 </span><span class="s0">|</span>
+<span class="s0">| </span><span class="s1">**Casos de Uso** </span><span class="s0">| </span><span class="s1">10 </span><span class="s0">|</span>
+
+<span class="s0">---</span>
+
+<span class="s0">## </span><span class="s2">📁 Estructura de Archivos</span>
+
+<span class="s0">```</span>
+<span class="s3">Cajero_Automatico/</span>
+<span class="s3">├── 📄 pom.xml</span>
+<span class="s3">├── 📄 README.md                      ⭐ Principal</span>
+<span class="s3">├── 📄 ARQUITECTURA_POO.md            ⭐ Listado de clases</span>
+<span class="s3">├── 📄 API_EXAMPLES.md                ⭐ Ejemplos API</span>
+<span class="s3">├── 📄 INSTRUCCIONES_COMPILACION.md   ⭐ Cómo compilar</span>
+<span class="s3">├── 📄 RESUMEN_EJECUTIVO.md           ⭐ Este archivo</span>
+<span class="s3">├── .gitignore</span>
+<span class="s3">├── .gitattributes</span>
+<span class="s3">├── mvnw, mvnw.cmd</span>
+<span class="s3">│</span>
+<span class="s3">└── src/</span>
+    <span class="s3">├── main/</span>
+    <span class="s3">│   ├── java/co/edu/umanizales/cajero_automatico/</span>
+    <span class="s3">│   │   ├── 📄 Demo.java                          ⭐ Main</span>
+    <span class="s3">│   │   ├── CajeroAutomaticoApplication.java</span>
+    <span class="s3">│   │   │</span>
+    <span class="s3">│   │   ├── model/</span>
+    <span class="s3">│   │   │   ├── ATM.java                          ⭐ Clase principal</span>
+    <span class="s3">│   │   │   ├── Card.java                         ⭐</span>
+    <span class="s3">│   │   │   ├── BankDatabase.java                 ⭐</span>
+    <span class="s3">│   │   │   │</span>
+    <span class="s3">│   │   │   ├── account/</span>
+    <span class="s3">│   │   │   │   ├── Account.java                  ⭐ Clase base</span>
+    <span class="s3">│   │   │   │   ├── CheckingAccount.java          ⭐ Subclase</span>
+    <span class="s3">│   │   │   │   └── SavingsAccount.java           ⭐ Subclase</span>
+    <span class="s3">│   │   │   │</span>
+    <span class="s3">│   │   │   ├── person/</span>
+    <span class="s3">│   │   │   │   ├── Person.java                   ⭐ Clase base</span>
+    <span class="s3">│   │   │   │   ├── Customer.java                 ⭐ Subclase</span>
+    <span class="s3">│   │   │   │   └── BankEmployee.java             ⭐ Subclase</span>
+    <span class="s3">│   │   │   │</span>
+    <span class="s3">│   │   │   ├── device/</span>
+    <span class="s3">│   │   │   │   ├── Device.java                   ⭐ Interfaz</span>
+    <span class="s3">│   │   │   │   ├── CardReader.java               ⭐ Implementación</span>
+    <span class="s3">│   │   │   │   ├── CashDispenser.java            ⭐ Implementación</span>
+    <span class="s3">│   │   │   │   ├── Screen.java                   ⭐ Implementación</span>
+    <span class="s3">│   │   │   │   └── Printer.java                  ⭐ Implementación</span>
+    <span class="s3">│   │   │   │</span>
+    <span class="s3">│   │   │   └── transaction/</span>
+    <span class="s3">│   │   │       ├── Transaction.java              ⭐ Clase base</span>
+    <span class="s3">│   │   │       ├── WithdrawalTransaction.java    ⭐ Subclase</span>
+    <span class="s3">│   │   │       ├── DepositTransaction.java       ⭐ Subclase</span>
+    <span class="s3">│   │   │       ├── TransferTransaction.java      ⭐ Subclase</span>
+    <span class="s3">│   │   │       └── BalanceInquiryTransaction.java ⭐ Subclase</span>
+    <span class="s3">│   │   │</span>
+    <span class="s3">│   │   ├── validator/</span>
+    <span class="s3">│   │   │   ├── Validator.java                    ⭐ Interfaz</span>
+    <span class="s3">│   │   │   ├── PinValidator.java                 ⭐ Implementación</span>
+    <span class="s3">│   │   │   └── AmountValidator.java              ⭐ Implementación</span>
+    <span class="s3">│   │   │</span>
+    <span class="s3">│   │   ├── controller/                           (API REST)</span>
+    <span class="s3">│   │   ├── service/                              (API REST)</span>
+    <span class="s3">│   │   └── dto/                                  (API REST)</span>
+    <span class="s3">│   │</span>
+    <span class="s3">│   └── resources/</span>
+    <span class="s3">│       └── application.properties</span>
+    <span class="s3">│</span>
+    <span class="s3">└── test/</span>
+        <span class="s3">└── java/co/edu/umanizales/cajero_automatico/</span>
+            <span class="s3">├── CajeroAutomaticoApplicationTests.java</span>
+            <span class="s3">└── service/</span>
+                <span class="s3">└── CuentaServiceTest.java</span>
+<span class="s0">```</span>
+
+<span class="s0">---</span>
+
+<span class="s0">## </span><span class="s2">🚀 Instrucciones Rápidas</span>
+
+<span class="s0">### </span><span class="s2">Para Evaluar el Proyecto</span><span class="s1">:</span>
+
+<span class="s0">```</span><span class="s4">bash</span>
+<span class="s3"># 1. Compilar</span>
+<span class="s3">.\mvnw.cmd clean compile</span>
+
+<span class="s3"># 2. Ejecutar Demo (muestra todos los casos de uso)</span>
+<span class="s3">.\mvnw.cmd exec:java -Dexec.mainClass=&quot;co.edu.umanizales.cajero_automatico.Demo&quot;</span>
+
+<span class="s3"># 3. Ejecutar pruebas</span>
+<span class="s3">.\mvnw.cmd test</span>
+
+<span class="s3"># 4. (Opcional) Ejecutar API REST</span>
+<span class="s3">.\mvnw.cmd spring-boot:run</span>
+<span class="s0">```</span>
+
+<span class="s0">---</span>
+
+<span class="s0">## </span><span class="s2">📖 Documentación Completa</span>
+
+<span class="s0">| </span><span class="s1">Archivo </span><span class="s0">| </span><span class="s1">Contenido </span><span class="s0">|</span>
+<span class="s0">|---------|-----------|</span>
+<span class="s0">| </span><span class="s1">**README.md** </span><span class="s0">| </span><span class="s1">Documentación general, API endpoints, datos de prueba </span><span class="s0">|</span>
+<span class="s0">| </span><span class="s1">**ARQUITECTURA_POO.md** </span><span class="s0">| </span><span class="s1">Listado detallado de clases base y derivadas, principios POO </span><span class="s0">|</span>
+<span class="s0">| </span><span class="s1">**API_EXAMPLES.md** </span><span class="s0">| </span><span class="s1">Ejemplos completos de uso de la API REST </span><span class="s0">|</span>
+<span class="s0">| </span><span class="s1">**INSTRUCCIONES_COMPILACION.md** </span><span class="s0">| </span><span class="s1">Guía paso a paso para compilar y ejecutar </span><span class="s0">|</span>
+<span class="s0">| </span><span class="s1">**RESUMEN_EJECUTIVO.md** </span><span class="s0">| </span><span class="s1">Este archivo - visión general del proyecto </span><span class="s0">|</span>
+
+<span class="s0">---</span>
+
+<span class="s0">## </span><span class="s2">✅ Checklist de Entrega</span>
+
+<span class="s0">- </span><span class="s1">[x] </span><span class="s2">Código fuente en Java organizado en paquetes</span>
+<span class="s0">- </span><span class="s1">[x] </span><span class="s2">Un archivo por clase</span>
+<span class="s0">- </span><span class="s1">[x] </span><span class="s2">Main.java/Demo.java con escenarios ejecutables</span>
+<span class="s0">- </span><span class="s1">[x] </span><span class="s2">README.md con instrucciones de compilación/ejecución</span>
+<span class="s0">- </span><span class="s1">[x] </span><span class="s2">Descripción de paquetes</span>
+<span class="s0">- </span><span class="s1">[x] </span><span class="s2">Listado de clases base con sus subclases</span>
+<span class="s0">- </span><span class="s1">[x] </span><span class="s2">Pruebas unitarias opcionales</span>
+<span class="s0">- </span><span class="s1">[x] </span><span class="s2">Todas las clases base obligatorias implementadas</span>
+<span class="s0">- </span><span class="s1">[x] </span><span class="s2">Mínimo 10 clases </span><span class="s1">(</span><span class="s2">tenemos 26+</span><span class="s1">)</span>
+<span class="s0">- </span><span class="s1">[x] </span><span class="s2">Todos los principios POO demostrados</span>
+<span class="s0">- </span><span class="s1">[x] </span><span class="s2">Todos los casos de uso implementados</span>
+<span class="s0">- </span><span class="s1">[x] </span><span class="s2">Manejo de errores</span>
+<span class="s0">- </span><span class="s1">[x] </span><span class="s2">Dataset de ejemplo</span>
+
+<span class="s0">---</span>
+
+<span class="s0">## </span><span class="s2">🎓 Conclusión</span>
+
+<span class="s2">El proyecto </span><span class="s1">**</span><span class="s2">Sistema de Cajero Automático</span><span class="s1">** </span><span class="s2">cumple y </span><span class="s1">**</span><span class="s2">excede</span><span class="s1">** </span><span class="s2">todos los requisitos del enunciado</span><span class="s1">:</span>
+
+<span class="s2">✨ </span><span class="s1">**</span><span class="s2">26+ clases</span><span class="s1">** (</span><span class="s2">requisito</span><span class="s1">: </span><span class="s2">mínimo 10</span><span class="s1">)  </span>
+<span class="s2">✨ </span><span class="s1">**</span><span class="s2">5 clases base</span><span class="s1">** </span><span class="s2">con herencia completa  </span>
+<span class="s2">✨ </span><span class="s1">**</span><span class="s2">Todos los principios POO</span><span class="s1">** </span><span class="s2">implementados y documentados  </span>
+<span class="s2">✨ </span><span class="s1">**</span><span class="s2">10 casos de uso</span><span class="s1">** </span><span class="s2">demostrados en Demo.java  </span>
+<span class="s2">✨ </span><span class="s1">**</span><span class="s2">Documentación completa</span><span class="s1">** </span><span class="s2">en 4 archivos .md  </span>
+<span class="s2">✨ </span><span class="s1">**</span><span class="s2">Pruebas unitarias</span><span class="s1">** </span><span class="s2">incluidas  </span>
+<span class="s2">✨ </span><span class="s1">**</span><span class="s2">API REST</span><span class="s1">** </span><span class="s2">como valor agregado  </span>
+
+<span class="s0">### </span><span class="s2">🏆 Principios POO Destacados</span>
+
+<span class="s0">1. </span><span class="s1">**</span><span class="s2">Herencia</span><span class="s1">**: </span><span class="s2">3 jerarquías completas y bien diseñadas</span>
+<span class="s0">2. </span><span class="s1">**</span><span class="s2">Polimorfismo</span><span class="s1">**: </span><span class="s2">Métodos abstractos con implementaciones específicas</span>
+<span class="s0">3. </span><span class="s1">**</span><span class="s2">Composición</span><span class="s1">**: </span><span class="s2">ATM compone dispositivos </span><span class="s1">(</span><span class="s2">relación </span><span class="s1">&quot;</span><span class="s2">tiene-un</span><span class="s1">&quot;)</span>
+<span class="s0">4. </span><span class="s1">**</span><span class="s2">Asociación</span><span class="s1">**: </span><span class="s2">Customer, Account, Card interrelacionados</span>
+<span class="s0">5. </span><span class="s1">**</span><span class="s2">Encapsulamiento</span><span class="s1">**: </span><span class="s2">Datos protegidos, acceso controlado</span>
+<span class="s0">6. </span><span class="s1">**</span><span class="s2">Abstracción</span><span class="s1">**: </span><span class="s2">Interfaces y clases abstractas bien definidas</span>
+<span class="s0">7. </span><span class="s1">**</span><span class="s2">Modularidad</span><span class="s1">**: </span><span class="s2">Organización lógica en 8 paquetes</span>
+
+<span class="s0">---</span>
+
+<span class="s1">**</span><span class="s2">Estado del Proyecto</span><span class="s1">:** </span><span class="s2">✅ COMPLETO Y LISTO PARA EVALUACIÓN</span>
+
+<span class="s1">**</span><span class="s2">Autor</span><span class="s1">:** </span><span class="s2">Proyecto POO - Universidad de Manizales  </span>
+<span class="s1">**</span><span class="s2">Fecha</span><span class="s1">:** </span><span class="s2">Octubre 2025  </span>
+<span class="s1">**</span><span class="s2">Versión</span><span class="s1">:** </span><span class="s2">1.0</span>
+</pre>
+</body>
+</html>

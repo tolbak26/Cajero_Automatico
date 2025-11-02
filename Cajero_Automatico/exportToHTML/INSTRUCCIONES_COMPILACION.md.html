@@ -1,0 +1,307 @@
+<html>
+<head>
+<title>INSTRUCCIONES_COMPILACION.md</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #c77dbb; font-style: italic;}
+.s4 { color: #6aab73;}
+.s5 { color: #56a8f5;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+INSTRUCCIONES_COMPILACION.md</font>
+</center></td></tr></table>
+<pre><span class="s0"># </span><span class="s2">Instrucciones de Compilación y Ejecución</span>
+
+<span class="s0">## </span><span class="s2">📋 Requisitos Previos</span>
+
+<span class="s0">- </span><span class="s1">**</span><span class="s2">Java JDK 17 o superior</span><span class="s1">** </span><span class="s2">instalado y configurado</span>
+<span class="s0">- </span><span class="s1">**</span><span class="s2">Maven</span><span class="s1">** (</span><span class="s2">incluido el wrapper mvnw en el proyecto</span><span class="s1">)</span>
+<span class="s0">- </span><span class="s2">Variable de entorno `JAVA_HOME` configurada</span>
+
+<span class="s0">## </span><span class="s2">✅ Verificar Instalación de Java</span>
+
+<span class="s0">```</span><span class="s3">bash</span>
+<span class="s4">java -version</span>
+<span class="s0">```</span>
+
+<span class="s2">Debe mostrar Java 17 o superior.</span>
+
+<span class="s0">## </span><span class="s2">🔨 Compilación</span>
+
+<span class="s0">### </span><span class="s2">Opción 1</span><span class="s1">: </span><span class="s2">Con Maven Wrapper </span><span class="s1">(</span><span class="s2">Recomendado</span><span class="s1">)</span>
+
+<span class="s0">#### </span><span class="s2">Windows </span><span class="s1">(</span><span class="s2">PowerShell o CMD</span><span class="s1">):</span>
+<span class="s0">```</span><span class="s3">bash</span>
+<span class="s4">.\mvnw.cmd clean compile</span>
+<span class="s0">```</span>
+
+<span class="s0">#### </span><span class="s2">Linux/Mac</span><span class="s1">:</span>
+<span class="s0">```</span><span class="s3">bash</span>
+<span class="s4">./mvnw clean compile</span>
+<span class="s0">```</span>
+
+<span class="s0">### </span><span class="s2">Opción 2</span><span class="s1">: </span><span class="s2">Con Maven instalado localmente</span>
+
+<span class="s0">```</span><span class="s3">bash</span>
+<span class="s4">mvn clean compile</span>
+<span class="s0">```</span>
+
+<span class="s0">### </span><span class="s2">Opción 3</span><span class="s1">: </span><span class="s2">Compilación con javac </span><span class="s1">(</span><span class="s2">sin Maven</span><span class="s1">)</span>
+
+<span class="s1">**</span><span class="s2">Nota</span><span class="s1">:** </span><span class="s2">Esta opción requiere descargar manualmente Lombok y Spring Boot.</span>
+
+<span class="s0">```</span><span class="s3">bash</span>
+<span class="s4"># Desde la raíz del proyecto</span>
+<span class="s4">javac -d target/classes -cp &quot;lib/*&quot; src/main/java/co/edu/umanizales/cajero_automatico/**/*.java</span>
+<span class="s0">```</span>
+
+<span class="s0">## </span><span class="s2">🚀 Ejecución</span>
+
+<span class="s0">### </span><span class="s2">Opción 1</span><span class="s1">: </span><span class="s2">Ejecutar Demo de Consola </span><span class="s1">(</span><span class="s2">✅ RECOMENDADO PARA EVALUACIÓN</span><span class="s1">)</span>
+
+<span class="s2">Este Demo muestra todos los casos de uso y principios POO en acción.</span>
+
+<span class="s0">#### </span><span class="s2">Windows</span><span class="s1">:</span>
+<span class="s0">```</span><span class="s3">bash</span>
+<span class="s4">.\mvnw.cmd clean compile exec:java -Dexec.mainClass=&quot;co.edu.umanizales.cajero_automatico.Demo&quot;</span>
+<span class="s0">```</span>
+
+<span class="s0">#### </span><span class="s2">Linux/Mac</span><span class="s1">:</span>
+<span class="s0">```</span><span class="s3">bash</span>
+<span class="s4">./mvnw clean compile exec:java -Dexec.mainClass=&quot;co.edu.umanizales.cajero_automatico.Demo&quot;</span>
+<span class="s0">```</span>
+
+<span class="s0">#### </span><span class="s2">Salida Esperada</span><span class="s1">:</span>
+<span class="s0">```</span>
+<span class="s4">╔════════════════════════════════════════════════════════════╗</span>
+<span class="s4">║    SISTEMA DE CAJERO AUTOMÁTICO - DEMO COMPLETO           ║</span>
+<span class="s4">║    Demonstración de Programación Orientada a Objetos      ║</span>
+<span class="s4">╚════════════════════════════════════════════════════════════╝</span>
+
+<span class="s4">=== ESTADO DEL CAJERO ===</span>
+<span class="s4">ATM ID: ATM001</span>
+<span class="s4">Ubicación: Centro Comercial Principal</span>
+<span class="s4">Lector de tarjetas: ESPERANDO TARJETA</span>
+<span class="s4">Dispensador: OPERATIVO - $11000000</span>
+<span class="s4">Pantalla: OPERATIVO</span>
+<span class="s4">Impresora: OPERATIVO (100% papel)</span>
+
+<span class="s4">============================================================</span>
+<span class="s4">ESCENARIO 1: Consulta de saldo exitosa</span>
+<span class="s4">============================================================</span>
+<span class="s4">[PANTALLA] Tarjeta leída. Por favor ingrese su PIN.</span>
+<span class="s4">[PANTALLA] Autenticación exitosa. Bienvenido.</span>
+<span class="s4">[PANTALLA] Su saldo actual es: $1000000.00</span>
+<span class="s4">[PANTALLA] Tipo de cuenta: CUENTA DE AHORROS</span>
+<span class="s4">...</span>
+<span class="s0">```</span>
+
+<span class="s0">### </span><span class="s2">Opción 2</span><span class="s1">: </span><span class="s2">Ejecutar Servidor API REST</span>
+
+<span class="s0">#### </span><span class="s2">Windows</span><span class="s1">:</span>
+<span class="s0">```</span><span class="s3">bash</span>
+<span class="s4">.\mvnw.cmd spring-boot:run</span>
+<span class="s0">```</span>
+
+<span class="s0">#### </span><span class="s2">Linux/Mac</span><span class="s1">:</span>
+<span class="s0">```</span><span class="s3">bash</span>
+<span class="s4">./mvnw spring-boot:run</span>
+<span class="s0">```</span>
+
+<span class="s2">La API estará disponible en</span><span class="s1">: </span><span class="s5">http://localhost:8080</span>
+
+<span class="s0">### </span><span class="s2">Opción 3</span><span class="s1">: </span><span class="s2">Ejecutar con Java compilado</span>
+
+<span class="s2">Después de compilar con Maven</span><span class="s1">:</span>
+
+<span class="s0">```</span><span class="s3">bash</span>
+<span class="s4">java -cp target/classes co.edu.umanizales.cajero_automatico.Demo</span>
+<span class="s0">```</span>
+
+<span class="s0">## </span><span class="s2">🧪 Ejecutar Pruebas Unitarias</span>
+
+<span class="s0">### </span><span class="s2">Con Maven Wrapper</span><span class="s1">:</span>
+
+<span class="s0">#### </span><span class="s2">Windows</span><span class="s1">:</span>
+<span class="s0">```</span><span class="s3">bash</span>
+<span class="s4">.\mvnw.cmd test</span>
+<span class="s0">```</span>
+
+<span class="s0">#### </span><span class="s2">Linux/Mac</span><span class="s1">:</span>
+<span class="s0">```</span><span class="s3">bash</span>
+<span class="s4">./mvnw test</span>
+<span class="s0">```</span>
+
+<span class="s0">### </span><span class="s2">Con Maven local</span><span class="s1">:</span>
+<span class="s0">```</span><span class="s3">bash</span>
+<span class="s4">mvn test</span>
+<span class="s0">```</span>
+
+<span class="s0">## </span><span class="s2">📦 Generar JAR Ejecutable</span>
+
+<span class="s0">```</span><span class="s3">bash</span>
+<span class="s4">.\mvnw.cmd clean package</span>
+<span class="s0">```</span>
+
+<span class="s2">Esto genera</span><span class="s1">:</span>
+<span class="s0">- </span><span class="s2">`target/cajero_automatico-0.0.1-SNAPSHOT.jar`</span>
+
+<span class="s2">Ejecutar el JAR</span><span class="s1">:</span>
+<span class="s0">```</span><span class="s3">bash</span>
+<span class="s4">java -jar target/cajero_automatico-0.0.1-SNAPSHOT.jar</span>
+<span class="s0">```</span>
+
+<span class="s0">## </span><span class="s2">🔍 Verificar Compilación</span>
+
+<span class="s2">Para verificar que todo compiló correctamente</span><span class="s1">:</span>
+
+<span class="s0">```</span><span class="s3">bash</span>
+<span class="s4">.\mvnw.cmd clean compile</span>
+<span class="s0">```</span>
+
+<span class="s1">**</span><span class="s2">Salida esperada</span><span class="s1">:** </span><span class="s2">`BUILD SUCCESS`</span>
+
+<span class="s0">```</span>
+<span class="s4">[INFO] ------------------------------------------------------------------------</span>
+<span class="s4">[INFO] BUILD SUCCESS</span>
+<span class="s4">[INFO] ------------------------------------------------------------------------</span>
+<span class="s4">[INFO] Total time: XX.XXX s</span>
+<span class="s4">[INFO] Finished at: YYYY-MM-DDTHH:MM:SS</span>
+<span class="s4">[INFO] ------------------------------------------------------------------------</span>
+<span class="s0">```</span>
+
+<span class="s0">## </span><span class="s2">📂 Estructura de Archivos Compilados</span>
+
+<span class="s2">Después de compilar, la estructura será</span><span class="s1">:</span>
+
+<span class="s0">```</span>
+<span class="s4">target/</span>
+<span class="s4">├── classes/</span>
+<span class="s4">│   └── co/</span>
+<span class="s4">│       └── edu/</span>
+<span class="s4">│           └── umanizales/</span>
+<span class="s4">│               └── cajero_automatico/</span>
+<span class="s4">│                   ├── Demo.class</span>
+<span class="s4">│                   ├── CajeroAutomaticoApplication.class</span>
+<span class="s4">│                   ├── model/</span>
+<span class="s4">│                   │   ├── ATM.class</span>
+<span class="s4">│                   │   ├── Card.class</span>
+<span class="s4">│                   │   ├── BankDatabase.class</span>
+<span class="s4">│                   │   ├── account/</span>
+<span class="s4">│                   │   │   ├── Account.class</span>
+<span class="s4">│                   │   │   ├── CheckingAccount.class</span>
+<span class="s4">│                   │   │   └── SavingsAccount.class</span>
+<span class="s4">│                   │   ├── person/</span>
+<span class="s4">│                   │   │   ├── Person.class</span>
+<span class="s4">│                   │   │   ├── Customer.class</span>
+<span class="s4">│                   │   │   └── BankEmployee.class</span>
+<span class="s4">│                   │   ├── device/</span>
+<span class="s4">│                   │   │   ├── Device.class</span>
+<span class="s4">│                   │   │   ├── CardReader.class</span>
+<span class="s4">│                   │   │   ├── CashDispenser.class</span>
+<span class="s4">│                   │   │   ├── Screen.class</span>
+<span class="s4">│                   │   │   └── Printer.class</span>
+<span class="s4">│                   │   └── transaction/</span>
+<span class="s4">│                   │       ├── Transaction.class</span>
+<span class="s4">│                   │       ├── WithdrawalTransaction.class</span>
+<span class="s4">│                   │       ├── DepositTransaction.class</span>
+<span class="s4">│                   │       ├── TransferTransaction.class</span>
+<span class="s4">│                   │       └── BalanceInquiryTransaction.class</span>
+<span class="s4">│                   ├── validator/</span>
+<span class="s4">│                   │   ├── Validator.class</span>
+<span class="s4">│                   │   ├── PinValidator.class</span>
+<span class="s4">│                   │   └── AmountValidator.class</span>
+<span class="s4">│                   ├── controller/</span>
+<span class="s4">│                   ├── service/</span>
+<span class="s4">│                   └── dto/</span>
+<span class="s4">└── test-classes/</span>
+<span class="s0">```</span>
+
+<span class="s0">## </span><span class="s2">❗ Solución de Problemas</span>
+
+<span class="s0">### </span><span class="s2">Error</span><span class="s1">: </span><span class="s2">JAVA_HOME no está configurado</span>
+
+<span class="s1">**</span><span class="s2">Windows</span><span class="s1">:**</span>
+<span class="s0">```</span><span class="s3">bash</span>
+<span class="s4"># PowerShell</span>
+<span class="s4">$env:JAVA_HOME=&quot;C:\Program Files\Java\jdk-17&quot;</span>
+
+<span class="s4"># CMD</span>
+<span class="s4">set JAVA_HOME=C:\Program Files\Java\jdk-17</span>
+<span class="s0">```</span>
+
+<span class="s1">**</span><span class="s2">Linux/Mac</span><span class="s1">:**</span>
+<span class="s0">```</span><span class="s3">bash</span>
+<span class="s4">export JAVA_HOME=/usr/lib/jvm/java-17-openjdk</span>
+<span class="s0">```</span>
+
+<span class="s0">### </span><span class="s2">Error</span><span class="s1">: </span><span class="s2">mvnw no tiene permisos de ejecución </span><span class="s1">(</span><span class="s2">Linux/Mac</span><span class="s1">)</span>
+
+<span class="s0">```</span><span class="s3">bash</span>
+<span class="s4">chmod +x mvnw</span>
+<span class="s0">```</span>
+
+<span class="s0">### </span><span class="s2">Error</span><span class="s1">: </span><span class="s2">No se encuentra la clase principal</span>
+
+<span class="s2">Asegúrese de compilar primero</span><span class="s1">:</span>
+<span class="s0">```</span><span class="s3">bash</span>
+<span class="s4">.\mvnw.cmd clean compile</span>
+<span class="s0">```</span>
+
+<span class="s0">### </span><span class="s2">Error de dependencias de Maven</span>
+
+<span class="s2">Limpiar caché de Maven y recompilar</span><span class="s1">:</span>
+<span class="s0">```</span><span class="s3">bash</span>
+<span class="s4">.\mvnw.cmd clean</span>
+<span class="s4">.\mvnw.cmd dependency:purge-local-repository</span>
+<span class="s4">.\mvnw.cmd compile</span>
+<span class="s0">```</span>
+
+<span class="s0">## </span><span class="s2">📝 Notas Importantes</span>
+
+<span class="s0">1. </span><span class="s1">**</span><span class="s2">Primera ejecución</span><span class="s1">**: </span><span class="s2">La primera vez que ejecute Maven Wrapper, descargará Maven automáticamente. Esto puede tomar unos minutos.</span>
+
+<span class="s0">2. </span><span class="s1">**</span><span class="s2">Lombok</span><span class="s1">**: </span><span class="s2">El proyecto usa Lombok para reducir boilerplate. Maven lo maneja automáticamente.</span>
+
+<span class="s0">3. </span><span class="s1">**</span><span class="s2">Spring Boot</span><span class="s1">**: </span><span class="s2">Si solo quiere ver el Demo POO sin el servidor web, use la Opción 1 </span><span class="s1">(</span><span class="s2">Demo de consola</span><span class="s1">)</span><span class="s2">.</span>
+
+<span class="s0">4. </span><span class="s1">**</span><span class="s2">Puerto 8080</span><span class="s1">**: </span><span class="s2">Si ejecuta el servidor REST y el puerto 8080 está ocupado, puede cambiarlo en `src/main/resources/application.properties`</span><span class="s1">:</span>
+   <span class="s0">```</span><span class="s3">properties</span>
+   <span class="s4">server.port=8081</span>
+   <span class="s0">```</span>
+
+<span class="s0">## </span><span class="s2">📚 Archivos de Ayuda</span>
+
+<span class="s0">- </span><span class="s1">**</span><span class="s2">README.md</span><span class="s1">** </span><span class="s2">- Documentación general del proyecto</span>
+<span class="s0">- </span><span class="s1">**</span><span class="s2">ARQUITECTURA_POO.md</span><span class="s1">** </span><span class="s2">- Documentación detallada de clases POO</span>
+<span class="s0">- </span><span class="s1">**</span><span class="s2">API_EXAMPLES.md</span><span class="s1">** </span><span class="s2">- Ejemplos de uso de la API REST</span>
+<span class="s0">- </span><span class="s1">**</span><span class="s2">INSTRUCCIONES_COMPILACION.md</span><span class="s1">** </span><span class="s2">- Este archivo</span>
+
+<span class="s0">## </span><span class="s2">✅ Checklist de Verificación</span>
+
+<span class="s0">- </span><span class="s1">[ ] </span><span class="s2">Java 17+ instalado</span>
+<span class="s0">- </span><span class="s1">[ ] </span><span class="s2">JAVA_HOME configurado</span>
+<span class="s0">- </span><span class="s1">[ ] </span><span class="s2">Proyecto clonado/descargado</span>
+<span class="s0">- </span><span class="s1">[ ] </span><span class="s2">Compilación exitosa </span><span class="s1">(</span><span class="s2">`mvnw compile`</span><span class="s1">)</span>
+<span class="s0">- </span><span class="s1">[ ] </span><span class="s2">Demo ejecutado </span><span class="s1">(</span><span class="s2">`mvnw exec</span><span class="s1">:</span><span class="s2">java`</span><span class="s1">)</span>
+<span class="s0">- </span><span class="s1">[ ] </span><span class="s2">Pruebas ejecutadas </span><span class="s1">(</span><span class="s2">`mvnw test`</span><span class="s1">)</span>
+<span class="s0">- </span><span class="s1">[ ] </span><span class="s2">API REST opcional </span><span class="s1">(</span><span class="s2">`mvnw spring-boot</span><span class="s1">:</span><span class="s2">run`</span><span class="s1">)</span>
+
+<span class="s0">---</span>
+
+<span class="s1">**</span><span class="s2">¿Listo para evaluar?</span><span class="s1">** </span><span class="s2">Ejecute</span><span class="s1">:</span>
+<span class="s0">```</span><span class="s3">bash</span>
+<span class="s4">.\mvnw.cmd clean compile exec:java -Dexec.mainClass=&quot;co.edu.umanizales.cajero_automatico.Demo&quot;</span>
+<span class="s0">```</span>
+
+<span class="s2">Esto mostrará todos los casos de uso y principios POO en acción. ✨</span>
+</pre>
+</body>
+</html>

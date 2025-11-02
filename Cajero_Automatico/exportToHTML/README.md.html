@@ -1,0 +1,370 @@
+<html>
+<head>
+<title>README.md</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #6aab73;}
+.s4 { color: #c77dbb; font-style: italic;}
+.s5 { color: #56a8f5;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+README.md</font>
+</center></td></tr></table>
+<pre><span class="s0"># </span><span class="s2">Sistema de Cajero Automático</span>
+
+<span class="s2">Sistema de cajero automático desarrollado con Spring Boot 3.5.6 y Java 17, implementando todos los principios de Programación Orientada a Objetos </span><span class="s1">(</span><span class="s2">POO</span><span class="s1">)</span><span class="s2">.</span>
+
+<span class="s0">## </span><span class="s2">🎯 Proyecto Académico POO</span>
+
+<span class="s2">Este proyecto demuestra la aplicación completa de los principios de POO</span><span class="s1">:</span>
+<span class="s0">- </span><span class="s1">**</span><span class="s2">Herencia</span><span class="s1">**: </span><span class="s2">3 jerarquías completas </span><span class="s1">(</span><span class="s2">Account, Person, Transaction</span><span class="s1">)</span>
+<span class="s0">- </span><span class="s1">**</span><span class="s2">Polimorfismo</span><span class="s1">**: </span><span class="s2">Métodos abstractos y sobrescritos</span>
+<span class="s0">- </span><span class="s1">**</span><span class="s2">Encapsulamiento</span><span class="s1">**: </span><span class="s2">Atributos protegidos con getters/setters</span>
+<span class="s0">- </span><span class="s1">**</span><span class="s2">Abstracción</span><span class="s1">**: </span><span class="s2">Clases abstractas e interfaces</span>
+<span class="s0">- </span><span class="s1">**</span><span class="s2">Composición</span><span class="s1">**: </span><span class="s2">ATM compone dispositivos </span><span class="s1">(</span><span class="s2">CardReader, CashDispenser, etc.</span><span class="s1">)</span>
+<span class="s0">- </span><span class="s1">**</span><span class="s2">Asociación</span><span class="s1">**: </span><span class="s2">Relaciones entre Customer, Account, Card</span>
+<span class="s0">- </span><span class="s1">**</span><span class="s2">Modularidad</span><span class="s1">**: </span><span class="s2">Organización en paquetes Java</span>
+
+<span class="s2">📖 </span><span class="s1">**</span><span class="s2">Ver documentación completa</span><span class="s1">:** [</span><span class="s2">ARQUITECTURA_POO.md</span><span class="s1">](</span><span class="s2">ARQUITECTURA_POO.md</span><span class="s1">)</span>
+
+<span class="s0">## </span><span class="s2">Características</span>
+
+<span class="s0">### </span><span class="s2">Funcionalidades del Cajero</span>
+<span class="s0">- </span><span class="s2">✅ Consulta de saldo</span>
+<span class="s0">- </span><span class="s2">✅ Retiro de dinero con validación de inventario</span>
+<span class="s0">- </span><span class="s2">✅ Depósito de dinero</span>
+<span class="s0">- </span><span class="s2">✅ Transferencias entre cuentas</span>
+<span class="s0">- </span><span class="s2">✅ Historial de transacciones</span>
+<span class="s0">- </span><span class="s2">✅ Validación de PIN con bloqueo automático</span>
+<span class="s0">- </span><span class="s2">✅ Límites diarios de retiro</span>
+<span class="s0">- </span><span class="s2">✅ Impresión de comprobantes</span>
+<span class="s0">- </span><span class="s2">✅ Reposición de efectivo </span><span class="s1">(</span><span class="s2">operación administrativa</span><span class="s1">)</span>
+
+<span class="s0">### </span><span class="s2">Arquitectura POO</span>
+<span class="s0">- </span><span class="s2">✅ </span><span class="s1">**</span><span class="s2">26+ clases</span><span class="s1">** </span><span class="s2">organizadas en jerarquías</span>
+<span class="s0">- </span><span class="s2">✅ </span><span class="s1">**</span><span class="s2">Dispositivos del cajero</span><span class="s1">**: </span><span class="s2">CardReader, CashDispenser, Screen, Printer</span>
+<span class="s0">- </span><span class="s2">✅ </span><span class="s1">**</span><span class="s2">Tipos de cuenta</span><span class="s1">**: </span><span class="s2">Ahorros </span><span class="s1">(</span><span class="s2">con intereses</span><span class="s1">) </span><span class="s2">y Corriente </span><span class="s1">(</span><span class="s2">con sobregiro</span><span class="s1">)</span>
+<span class="s0">- </span><span class="s2">✅ </span><span class="s1">**</span><span class="s2">Validadores</span><span class="s1">**: </span><span class="s2">PinValidator, AmountValidator</span>
+<span class="s0">- </span><span class="s2">✅ </span><span class="s1">**</span><span class="s2">Transacciones polimórficas</span><span class="s1">**: </span><span class="s2">Retiro, Depósito, Transferencia, Consulta</span>
+<span class="s0">- </span><span class="s2">✅ </span><span class="s1">**</span><span class="s2">API REST completa</span><span class="s1">** </span><span class="s2">para integración web</span>
+
+<span class="s0">## </span><span class="s2">Tecnologías Utilizadas</span>
+
+<span class="s0">- </span><span class="s1">**</span><span class="s2">Spring Boot 3.5.6</span><span class="s1">**</span>
+<span class="s0">- </span><span class="s1">**</span><span class="s2">Java 17</span><span class="s1">**</span>
+<span class="s0">- </span><span class="s1">**</span><span class="s2">Lombok</span><span class="s1">** </span><span class="s2">- Para reducir código boilerplate</span>
+<span class="s0">- </span><span class="s1">**</span><span class="s2">Maven</span><span class="s1">** </span><span class="s2">- Gestión de dependencias</span>
+
+<span class="s0">## </span><span class="s2">Estructura del Proyecto</span>
+
+<span class="s0">```</span>
+<span class="s3">src/</span>
+<span class="s3">├── main/</span>
+<span class="s3">│   ├── java/co/edu/umanizales/cajero_automatico/</span>
+<span class="s3">│   │   ├── controller/       # Controladores REST</span>
+<span class="s3">│   │   ├── dto/              # Data Transfer Objects</span>
+<span class="s3">│   │   ├── model/            # Modelos de dominio</span>
+<span class="s3">│   │   ├── service/          # Lógica de negocio</span>
+<span class="s3">│   │   └── CajeroAutomaticoApplication.java</span>
+<span class="s3">│   └── resources/</span>
+<span class="s3">│       └── application.properties</span>
+<span class="s3">└── test/</span>
+<span class="s0">```</span>
+
+<span class="s0">## </span><span class="s2">Instalación y Ejecución</span>
+
+<span class="s0">### </span><span class="s2">Requisitos Previos</span>
+
+<span class="s0">- </span><span class="s2">Java 17 o superior</span>
+<span class="s0">- </span><span class="s2">Maven 3.6+ </span><span class="s1">(</span><span class="s2">o usar el wrapper incluido</span><span class="s1">)</span>
+
+<span class="s0">### </span><span class="s2">Opción 1</span><span class="s1">: </span><span class="s2">Ejecutar Demo de Consola </span><span class="s1">(</span><span class="s2">Recomendado para evaluación POO</span><span class="s1">)</span>
+
+<span class="s2">El Demo.java ejecuta todos los casos de uso del sistema mostrando todos los principios POO</span><span class="s1">:</span>
+
+<span class="s0">#### </span><span class="s2">Windows</span><span class="s1">:</span>
+<span class="s0">```</span><span class="s4">bash</span>
+<span class="s3">.\mvnw.cmd compile exec:java -Dexec.mainClass=&quot;co.edu.umanizales.cajero_automatico.Demo&quot;</span>
+<span class="s0">```</span>
+
+<span class="s0">#### </span><span class="s2">Linux/Mac</span><span class="s1">:</span>
+<span class="s0">```</span><span class="s4">bash</span>
+<span class="s3">./mvnw compile exec:java -Dexec.mainClass=&quot;co.edu.umanizales.cajero_automatico.Demo&quot;</span>
+<span class="s0">```</span>
+
+<span class="s1">**</span><span class="s2">El Demo incluye</span><span class="s1">:**</span>
+<span class="s0">- </span><span class="s2">✅ Consulta de saldo exitosa</span>
+<span class="s0">- </span><span class="s2">✅ Bloqueo de tarjeta por intentos fallidos de PIN</span>
+<span class="s0">- </span><span class="s2">✅ Retiro de efectivo</span>
+<span class="s0">- </span><span class="s2">✅ Validación de fondos insuficientes</span>
+<span class="s0">- </span><span class="s2">✅ Depósito de efectivo</span>
+<span class="s0">- </span><span class="s2">✅ Transferencia entre cuentas</span>
+<span class="s0">- </span><span class="s2">✅ Validación de montos inválidos</span>
+<span class="s0">- </span><span class="s2">✅ Reposición de efectivo </span><span class="s1">(</span><span class="s2">operación administrativa</span><span class="s1">)</span>
+<span class="s0">- </span><span class="s2">✅ Diferencias entre tipos de cuenta</span>
+<span class="s0">- </span><span class="s2">✅ Historial de transacciones</span>
+
+<span class="s0">### </span><span class="s2">Opción 2</span><span class="s1">: </span><span class="s2">Ejecutar API REST</span>
+
+<span class="s0">#### </span><span class="s2">Windows</span><span class="s1">:</span>
+<span class="s0">```</span><span class="s4">bash</span>
+<span class="s3">.\mvnw.cmd spring-boot:run</span>
+<span class="s0">```</span>
+
+<span class="s0">#### </span><span class="s2">Linux/Mac</span><span class="s1">:</span>
+<span class="s0">```</span><span class="s4">bash</span>
+<span class="s3">./mvnw spring-boot:run</span>
+<span class="s0">```</span>
+
+<span class="s2">La aplicación estará disponible en</span><span class="s1">: </span><span class="s2">`</span><span class="s5">http://localhost:8080</span><span class="s2">`</span>
+
+<span class="s2">Ver </span><span class="s1">[</span><span class="s2">API_EXAMPLES.md</span><span class="s1">](</span><span class="s2">API_EXAMPLES.md</span><span class="s1">) </span><span class="s2">para ejemplos de uso de la API.</span>
+
+<span class="s0">## </span><span class="s2">API Endpoints</span>
+
+<span class="s0">### </span><span class="s2">Operaciones del Cajero</span>
+
+<span class="s0">#### </span><span class="s2">1. Consultar Saldo</span>
+<span class="s0">```</span><span class="s4">http</span>
+<span class="s3">POST /api/cajero/consultar-saldo</span>
+<span class="s3">Content-Type: application/json</span>
+
+<span class="s3">{</span>
+  <span class="s3">&quot;numeroCuenta&quot;: &quot;1001&quot;,</span>
+  <span class="s3">&quot;pin&quot;: &quot;1234&quot;</span>
+<span class="s3">}</span>
+<span class="s0">```</span>
+
+<span class="s0">#### </span><span class="s2">2. Realizar Retiro</span>
+<span class="s0">```</span><span class="s4">http</span>
+<span class="s3">POST /api/cajero/retiro</span>
+<span class="s3">Content-Type: application/json</span>
+
+<span class="s3">{</span>
+  <span class="s3">&quot;numeroCuenta&quot;: &quot;1001&quot;,</span>
+  <span class="s3">&quot;pin&quot;: &quot;1234&quot;,</span>
+  <span class="s3">&quot;monto&quot;: 50000</span>
+<span class="s3">}</span>
+<span class="s0">```</span>
+
+<span class="s0">#### </span><span class="s2">3. Realizar Depósito</span>
+<span class="s0">```</span><span class="s4">http</span>
+<span class="s3">POST /api/cajero/deposito</span>
+<span class="s3">Content-Type: application/json</span>
+
+<span class="s3">{</span>
+  <span class="s3">&quot;numeroCuenta&quot;: &quot;1001&quot;,</span>
+  <span class="s3">&quot;monto&quot;: 100000</span>
+<span class="s3">}</span>
+<span class="s0">```</span>
+
+<span class="s0">#### </span><span class="s2">4. Realizar Transferencia</span>
+<span class="s0">```</span><span class="s4">http</span>
+<span class="s3">POST /api/cajero/transferencia</span>
+<span class="s3">Content-Type: application/json</span>
+
+<span class="s3">{</span>
+  <span class="s3">&quot;numeroCuentaOrigen&quot;: &quot;1001&quot;,</span>
+  <span class="s3">&quot;numeroCuentaDestino&quot;: &quot;1002&quot;,</span>
+  <span class="s3">&quot;pin&quot;: &quot;1234&quot;,</span>
+  <span class="s3">&quot;monto&quot;: 75000</span>
+<span class="s3">}</span>
+<span class="s0">```</span>
+
+<span class="s0">#### </span><span class="s2">5. Obtener Historial de Transacciones</span>
+<span class="s0">```</span><span class="s4">http</span>
+<span class="s3">POST /api/cajero/historial</span>
+<span class="s3">Content-Type: application/json</span>
+
+<span class="s3">{</span>
+  <span class="s3">&quot;numeroCuenta&quot;: &quot;1001&quot;,</span>
+  <span class="s3">&quot;pin&quot;: &quot;1234&quot;</span>
+<span class="s3">}</span>
+<span class="s0">```</span>
+
+<span class="s0">### </span><span class="s2">Gestión de Cuentas</span>
+
+<span class="s0">#### </span><span class="s2">1. Listar todas las cuentas</span>
+<span class="s0">```</span><span class="s4">http</span>
+<span class="s3">GET /api/cuentas</span>
+<span class="s0">```</span>
+
+<span class="s0">#### </span><span class="s2">2. Obtener cuenta específica</span>
+<span class="s0">```</span><span class="s4">http</span>
+<span class="s3">GET /api/cuentas/{numeroCuenta}</span>
+<span class="s0">```</span>
+
+<span class="s0">#### </span><span class="s2">3. Crear nueva cuenta</span>
+<span class="s0">```</span><span class="s4">http</span>
+<span class="s3">POST /api/cuentas</span>
+<span class="s3">Content-Type: application/json</span>
+
+<span class="s3">{</span>
+  <span class="s3">&quot;numeroCuenta&quot;: &quot;1003&quot;,</span>
+  <span class="s3">&quot;tipoCuenta&quot;: &quot;AHORROS&quot;,</span>
+  <span class="s3">&quot;pin&quot;: &quot;9999&quot;,</span>
+  <span class="s3">&quot;cliente&quot;: {</span>
+    <span class="s3">&quot;id&quot;: &quot;3&quot;,</span>
+    <span class="s3">&quot;nombre&quot;: &quot;Carlos&quot;,</span>
+    <span class="s3">&quot;apellido&quot;: &quot;López&quot;,</span>
+    <span class="s3">&quot;documentoIdentidad&quot;: &quot;456789123&quot;,</span>
+    <span class="s3">&quot;telefono&quot;: &quot;3005556677&quot;,</span>
+    <span class="s3">&quot;email&quot;: &quot;carlos@email.com&quot;</span>
+  <span class="s3">}</span>
+<span class="s3">}</span>
+<span class="s0">```</span>
+
+<span class="s0">## </span><span class="s2">Datos de Prueba</span>
+
+<span class="s2">El sistema incluye dos cuentas de prueba</span><span class="s1">:</span>
+
+<span class="s0">### </span><span class="s2">Cuenta 1</span>
+<span class="s0">- </span><span class="s1">**</span><span class="s2">Número de cuenta</span><span class="s1">:** </span><span class="s2">1001</span>
+<span class="s0">- </span><span class="s1">**</span><span class="s2">Tipo</span><span class="s1">:** </span><span class="s2">Ahorros</span>
+<span class="s0">- </span><span class="s1">**</span><span class="s2">PIN</span><span class="s1">:** </span><span class="s2">1234</span>
+<span class="s0">- </span><span class="s1">**</span><span class="s2">Saldo inicial</span><span class="s1">:** $</span><span class="s2">1,000,000</span>
+<span class="s0">- </span><span class="s1">**</span><span class="s2">Cliente</span><span class="s1">:** </span><span class="s2">Juan Pérez</span>
+
+<span class="s0">### </span><span class="s2">Cuenta 2</span>
+<span class="s0">- </span><span class="s1">**</span><span class="s2">Número de cuenta</span><span class="s1">:** </span><span class="s2">1002</span>
+<span class="s0">- </span><span class="s1">**</span><span class="s2">Tipo</span><span class="s1">:** </span><span class="s2">Corriente</span>
+<span class="s0">- </span><span class="s1">**</span><span class="s2">PIN</span><span class="s1">:** </span><span class="s2">5678</span>
+<span class="s0">- </span><span class="s1">**</span><span class="s2">Saldo inicial</span><span class="s1">:** $</span><span class="s2">500,000</span>
+<span class="s0">- </span><span class="s1">**</span><span class="s2">Cliente</span><span class="s1">:** </span><span class="s2">María García</span>
+
+<span class="s0">## </span><span class="s2">Modelos de Datos</span>
+
+<span class="s0">### </span><span class="s2">Cliente</span>
+<span class="s0">```</span><span class="s4">java</span>
+<span class="s3">{</span>
+  <span class="s3">&quot;id&quot;: String,</span>
+  <span class="s3">&quot;nombre&quot;: String,</span>
+  <span class="s3">&quot;apellido&quot;: String,</span>
+  <span class="s3">&quot;documentoIdentidad&quot;: String,</span>
+  <span class="s3">&quot;telefono&quot;: String,</span>
+  <span class="s3">&quot;email&quot;: String</span>
+<span class="s3">}</span>
+<span class="s0">```</span>
+
+<span class="s0">### </span><span class="s2">Cuenta</span>
+<span class="s0">```</span><span class="s4">java</span>
+<span class="s3">{</span>
+  <span class="s3">&quot;numeroCuenta&quot;: String,</span>
+  <span class="s3">&quot;tipoCuenta&quot;: &quot;AHORROS&quot; | &quot;CORRIENTE&quot;,</span>
+  <span class="s3">&quot;saldo&quot;: double,</span>
+  <span class="s3">&quot;pin&quot;: String,</span>
+  <span class="s3">&quot;cliente&quot;: Cliente,</span>
+  <span class="s3">&quot;fechaCreacion&quot;: LocalDateTime,</span>
+  <span class="s3">&quot;activa&quot;: boolean,</span>
+  <span class="s3">&quot;transacciones&quot;: List&lt;Transaccion&gt;</span>
+<span class="s3">}</span>
+<span class="s0">```</span>
+
+<span class="s0">### </span><span class="s2">Transacción</span>
+<span class="s0">```</span><span class="s4">java</span>
+<span class="s3">{</span>
+  <span class="s3">&quot;id&quot;: String,</span>
+  <span class="s3">&quot;tipo&quot;: &quot;RETIRO&quot; | &quot;DEPOSITO&quot; | &quot;CONSULTA_SALDO&quot; | &quot;TRANSFERENCIA&quot;,</span>
+  <span class="s3">&quot;monto&quot;: double,</span>
+  <span class="s3">&quot;fecha&quot;: LocalDateTime,</span>
+  <span class="s3">&quot;numeroCuenta&quot;: String,</span>
+  <span class="s3">&quot;cuentaDestino&quot;: String,</span>
+  <span class="s3">&quot;saldoAnterior&quot;: double,</span>
+  <span class="s3">&quot;saldoNuevo&quot;: double,</span>
+  <span class="s3">&quot;descripcion&quot;: String</span>
+<span class="s3">}</span>
+<span class="s0">```</span>
+
+<span class="s0">## </span><span class="s2">Validaciones Implementadas</span>
+
+<span class="s0">- </span><span class="s2">✅ Validación de PIN correcto</span>
+<span class="s0">- </span><span class="s2">✅ Verificación de saldo suficiente para retiros y transferencias</span>
+<span class="s0">- </span><span class="s2">✅ Validación de montos positivos</span>
+<span class="s0">- </span><span class="s2">✅ Verificación de cuentas activas</span>
+<span class="s0">- </span><span class="s2">✅ Validación de cuentas existentes</span>
+<span class="s0">- </span><span class="s2">✅ Prevención de transferencias a la misma cuenta</span>
+
+<span class="s0">## </span><span class="s2">Ejemplos de Uso con cURL</span>
+
+<span class="s0">### </span><span class="s2">Consultar saldo</span><span class="s1">:</span>
+<span class="s0">```</span><span class="s4">bash</span>
+<span class="s3">curl -X POST http://localhost:8080/api/cajero/consultar-saldo \</span>
+  <span class="s3">-H &quot;Content-Type: application/json&quot; \</span>
+  <span class="s3">-d &quot;{\&quot;numeroCuenta\&quot;:\&quot;1001\&quot;,\&quot;pin\&quot;:\&quot;1234\&quot;}&quot;</span>
+<span class="s0">```</span>
+
+<span class="s0">### </span><span class="s2">Realizar retiro</span><span class="s1">:</span>
+<span class="s0">```</span><span class="s4">bash</span>
+<span class="s3">curl -X POST http://localhost:8080/api/cajero/retiro \</span>
+  <span class="s3">-H &quot;Content-Type: application/json&quot; \</span>
+  <span class="s3">-d &quot;{\&quot;numeroCuenta\&quot;:\&quot;1001\&quot;,\&quot;pin\&quot;:\&quot;1234\&quot;,\&quot;monto\&quot;:50000}&quot;</span>
+<span class="s0">```</span>
+
+<span class="s0">### </span><span class="s2">Realizar depósito</span><span class="s1">:</span>
+<span class="s0">```</span><span class="s4">bash</span>
+<span class="s3">curl -X POST http://localhost:8080/api/cajero/deposito \</span>
+  <span class="s3">-H &quot;Content-Type: application/json&quot; \</span>
+  <span class="s3">-d &quot;{\&quot;numeroCuenta\&quot;:\&quot;1001\&quot;,\&quot;monto\&quot;:100000}&quot;</span>
+<span class="s0">```</span>
+
+<span class="s0">## </span><span class="s2">📚 Documentación Disponible</span>
+
+<span class="s0">- </span><span class="s1">**[</span><span class="s2">ARQUITECTURA_POO.md</span><span class="s1">](</span><span class="s2">ARQUITECTURA_POO.md</span><span class="s1">)** </span><span class="s2">- Documentación completa de la arquitectura POO con listado de clases base y derivadas</span>
+<span class="s0">- </span><span class="s1">**[</span><span class="s2">API_EXAMPLES.md</span><span class="s1">](</span><span class="s2">API_EXAMPLES.md</span><span class="s1">)** </span><span class="s2">- Ejemplos detallados de uso de la API REST</span>
+<span class="s0">- </span><span class="s1">**[</span><span class="s2">README.md</span><span class="s1">](</span><span class="s2">README.md</span><span class="s1">)** </span><span class="s2">- Este archivo</span>
+
+<span class="s0">## </span><span class="s2">📦 Estructura de Clases</span>
+
+<span class="s0">### </span><span class="s2">Clases Base </span><span class="s1">(</span><span class="s2">5</span><span class="s1">)</span>
+<span class="s0">1. </span><span class="s1">**</span><span class="s2">Account</span><span class="s1">** (</span><span class="s2">abstracta</span><span class="s1">) </span><span class="s2">→ CheckingAccount, SavingsAccount</span>
+<span class="s0">2. </span><span class="s1">**</span><span class="s2">Person</span><span class="s1">** (</span><span class="s2">abstracta</span><span class="s1">) </span><span class="s2">→ Customer, BankEmployee</span>
+<span class="s0">3. </span><span class="s1">**</span><span class="s2">Transaction</span><span class="s1">** (</span><span class="s2">abstracta</span><span class="s1">) </span><span class="s2">→ WithdrawalTransaction, DepositTransaction, TransferTransaction, BalanceInquiryTransaction</span>
+<span class="s0">4. </span><span class="s1">**</span><span class="s2">Device</span><span class="s1">** (</span><span class="s2">interfaz</span><span class="s1">) </span><span class="s2">→ CardReader, CashDispenser, Screen, Printer</span>
+<span class="s0">5. </span><span class="s1">**</span><span class="s2">Validator</span><span class="s1">&lt;T&gt;** (</span><span class="s2">interfaz</span><span class="s1">) </span><span class="s2">→ PinValidator, AmountValidator</span>
+
+<span class="s0">### </span><span class="s2">Clases de Soporte</span>
+<span class="s0">- </span><span class="s1">**</span><span class="s2">Card</span><span class="s1">** </span><span class="s2">- Tarjeta bancaria con validación y bloqueo</span>
+<span class="s0">- </span><span class="s1">**</span><span class="s2">BankDatabase</span><span class="s1">** </span><span class="s2">- Base de datos del banco</span>
+<span class="s0">- </span><span class="s1">**</span><span class="s2">ATM</span><span class="s1">** </span><span class="s2">- Controlador principal del cajero </span><span class="s1">(</span><span class="s2">compone todos los dispositivos</span><span class="s1">)</span>
+
+<span class="s0">### </span><span class="s2">Total</span><span class="s1">: </span><span class="s2">26+ clases implementadas</span>
+
+<span class="s0">## </span><span class="s2">🧪 Pruebas</span>
+
+<span class="s2">Ejecutar pruebas unitarias</span><span class="s1">:</span>
+<span class="s0">```</span><span class="s4">bash</span>
+<span class="s3">.\mvnw.cmd test</span>
+<span class="s0">```</span>
+
+<span class="s0">## </span><span class="s2">🎯 Principios POO Demostrados</span>
+
+<span class="s0">| </span><span class="s1">Principio </span><span class="s0">| </span><span class="s1">Implementación </span><span class="s0">|</span>
+<span class="s0">|-----------|----------------|</span>
+<span class="s0">| </span><span class="s1">**Herencia** </span><span class="s0">| </span><span class="s1">Account → CheckingAccount/SavingsAccount&lt;br&gt;Person → Customer/BankEmployee&lt;br&gt;Transaction → 4 tipos </span><span class="s0">|</span>
+<span class="s0">| </span><span class="s1">**Polimorfismo** </span><span class="s0">| </span><span class="s1">Métodos abstractos implementados diferente en cada subclase </span><span class="s0">|</span>
+<span class="s0">| </span><span class="s1">**Encapsulamiento** </span><span class="s0">| </span><span class="s1">Todos los atributos privados/protegidos con getters/setters </span><span class="s0">|</span>
+<span class="s0">| </span><span class="s1">**Abstracción** </span><span class="s0">| </span><span class="s1">Clases abstractas e interfaces (Account, Person, Transaction, Device, Validator) </span><span class="s0">|</span>
+<span class="s0">| </span><span class="s1">**Composición** </span><span class="s0">| </span><span class="s1">ATM compone CardReader, CashDispenser, Screen, Printer </span><span class="s0">|</span>
+<span class="s0">| </span><span class="s1">**Asociación** </span><span class="s0">| </span><span class="s1">Customer ↔ Account ↔ Card </span><span class="s0">|</span>
+<span class="s0">| </span><span class="s1">**Constructores** </span><span class="s0">| </span><span class="s1">Múltiples constructores en todas las clases </span><span class="s0">|</span>
+<span class="s0">| </span><span class="s1">**Sobreescritura** </span><span class="s0">| </span><span class="s1">Override en todas las subclases </span><span class="s0">|</span>
+<span class="s0">| </span><span class="s1">**Modularidad** </span><span class="s0">| </span><span class="s1">Organización en paquetes (model, device, transaction, validator, etc.) </span><span class="s0">|</span>
+
+<span class="s0">## </span><span class="s2">Autor</span>
+
+<span class="s2">Desarrollado como proyecto de POO </span><span class="s1">(</span><span class="s2">Programación Orientada a Objetos</span><span class="s1">)  </span>
+<span class="s2">Universidad de Manizales</span>
+
+<span class="s0">## </span><span class="s2">Licencia</span>
+
+<span class="s2">Este proyecto es de uso académico.</span>
+</pre>
+</body>
+</html>

@@ -1,0 +1,305 @@
+<html>
+<head>
+<title>DIAGRAMA_CLASES.txt</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #bcbec4;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+DIAGRAMA_CLASES.txt</font>
+</center></td></tr></table>
+<pre><span class="s0">╔════════════════════════════════════════════════════════════════════════════════╗</span>
+<span class="s0">║                    DIAGRAMA DE CLASES - SISTEMA CAJERO AUTOMÁTICO              ║</span>
+<span class="s0">╚════════════════════════════════════════════════════════════════════════════════╝</span>
+
+<span class="s0">═══════════════════════════════════════════════════════════════════════════════════</span>
+<span class="s0">1. JERARQUÍA: Account (Cuenta Bancaria)</span>
+<span class="s0">═══════════════════════════════════════════════════════════════════════════════════</span>
+
+                           <span class="s0">┌─────────────────────────┐</span>
+                           <span class="s0">│   &lt;&lt;abstract&gt;&gt;          │</span>
+                           <span class="s0">│       Account           │</span>
+                           <span class="s0">├─────────────────────────┤</span>
+                           <span class="s0">│ - accountNumber: String │</span>
+                           <span class="s0">│ - balance: double       │</span>
+                           <span class="s0">│ - customerId: String    │</span>
+                           <span class="s0">│ - active: boolean       │</span>
+                           <span class="s0">│ - transactions: List    │</span>
+                           <span class="s0">├─────────────────────────┤</span>
+                           <span class="s0">│ + deposit(double)       │</span>
+                           <span class="s0">│ + withdraw(double)      │</span>
+                           <span class="s0">│ + getAccountType()*     │</span>
+                           <span class="s0">│ + calculateFees()*      │</span>
+                           <span class="s0">└─────────────────────────┘</span>
+                                      <span class="s0">△</span>
+                         <span class="s0">┌────────────┴────────────┐</span>
+                         <span class="s0">│                         │</span>
+            <span class="s0">┌────────────────────────┐  ┌──────────────────────┐</span>
+            <span class="s0">│   CheckingAccount      │  │   SavingsAccount     │</span>
+            <span class="s0">├────────────────────────┤  ├──────────────────────┤</span>
+            <span class="s0">│ - overdraftLimit       │  │ - interestRate       │</span>
+            <span class="s0">│ - monthlyFee           │  │ - maxWithdrawals     │</span>
+            <span class="s0">│ - freeTransactions     │  │ - minimumBalance     │</span>
+            <span class="s0">├────────────────────────┤  ├──────────────────────┤</span>
+            <span class="s0">│ + getAccountType()     │  │ + getAccountType()   │</span>
+            <span class="s0">│ + calculateFees()      │  │ + calculateFees()    │</span>
+            <span class="s0">│ + withdraw() @Override │  │ + withdraw() @Override│</span>
+            <span class="s0">└────────────────────────┘  │ + applyInterest()    │</span>
+                                        <span class="s0">└──────────────────────┘</span>
+
+<span class="s0">═══════════════════════════════════════════════════════════════════════════════════</span>
+<span class="s0">2. JERARQUÍA: Person (Persona)</span>
+<span class="s0">═══════════════════════════════════════════════════════════════════════════════════</span>
+
+                           <span class="s0">┌─────────────────────────┐</span>
+                           <span class="s0">│   &lt;&lt;abstract&gt;&gt;          │</span>
+                           <span class="s0">│        Person           │</span>
+                           <span class="s0">├─────────────────────────┤</span>
+                           <span class="s0">│ - id: String            │</span>
+                           <span class="s0">│ - firstName: String     │</span>
+                           <span class="s0">│ - lastName: String      │</span>
+                           <span class="s0">│ - documentId: String    │</span>
+                           <span class="s0">│ - email: String         │</span>
+                           <span class="s0">├─────────────────────────┤</span>
+                           <span class="s0">│ + getRole()*            │</span>
+                           <span class="s0">│ + getSpecificInfo()*    │</span>
+                           <span class="s0">│ + getFullName()         │</span>
+                           <span class="s0">└─────────────────────────┘</span>
+                                      <span class="s0">△</span>
+                         <span class="s0">┌────────────┴────────────┐</span>
+                         <span class="s0">│                         │</span>
+              <span class="s0">┌──────────────────┐      ┌──────────────────────┐</span>
+              <span class="s0">│    Customer      │      │   BankEmployee       │</span>
+              <span class="s0">├──────────────────┤      ├──────────────────────┤</span>
+              <span class="s0">│ - customerNumber │      │ - employeeId         │</span>
+              <span class="s0">│ - accounts: List │      │ - position           │</span>
+              <span class="s0">│ - customerType   │      │ - department         │</span>
+              <span class="s0">├──────────────────┤      │ - canReplenishATM    │</span>
+              <span class="s0">│ + getRole()      │      ├──────────────────────┤</span>
+              <span class="s0">│ + addAccount()   │      │ + getRole()          │</span>
+              <span class="s0">│ + getTotalBalance│      │ + grantPermissions() │</span>
+              <span class="s0">└──────────────────┘      └──────────────────────┘</span>
+                      <span class="s0">│ 1:N</span>
+                      <span class="s0">│ has</span>
+                      <span class="s0">▼</span>
+                 <span class="s0">[Account]</span>
+
+<span class="s0">═══════════════════════════════════════════════════════════════════════════════════</span>
+<span class="s0">3. JERARQUÍA: Transaction (Transacción)</span>
+<span class="s0">═══════════════════════════════════════════════════════════════════════════════════</span>
+
+                           <span class="s0">┌─────────────────────────┐</span>
+                           <span class="s0">│   &lt;&lt;abstract&gt;&gt;          │</span>
+                           <span class="s0">│     Transaction         │</span>
+                           <span class="s0">├─────────────────────────┤</span>
+                           <span class="s0">│ - id: String            │</span>
+                           <span class="s0">│ - accountNumber: String │</span>
+                           <span class="s0">│ - amount: double        │</span>
+                           <span class="s0">│ - timestamp: DateTime   │</span>
+                           <span class="s0">│ - status: String        │</span>
+                           <span class="s0">├─────────────────────────┤</span>
+                           <span class="s0">│ + execute()*            │</span>
+                           <span class="s0">│ + validate()*           │</span>
+                           <span class="s0">│ + getTransactionType()* │</span>
+                           <span class="s0">└─────────────────────────┘</span>
+                                      <span class="s0">△</span>
+              <span class="s0">┌───────────┬───────────┴──────────┬────────────┐</span>
+              <span class="s0">│           │                      │            │</span>
+    <span class="s0">┌─────────────────┐ ┌──────────────────┐ ┌─────────────────┐ ┌─────────────────┐</span>
+    <span class="s0">│ Withdrawal      │ │ Deposit          │ │ Transfer        │ │ BalanceInquiry  │</span>
+    <span class="s0">│ Transaction     │ │ Transaction      │ │ Transaction     │ │ Transaction     │</span>
+    <span class="s0">├─────────────────┤ ├──────────────────┤ ├─────────────────┤ ├─────────────────┤</span>
+    <span class="s0">│ - cashDispensed │ │ - depositMethod  │ │ - destAccount   │ │                 │</span>
+    <span class="s0">├─────────────────┤ ├──────────────────┤ ├─────────────────┤ ├─────────────────┤</span>
+    <span class="s0">│ + execute()     │ │ + execute()      │ │ + execute()     │ │ + execute()     │</span>
+    <span class="s0">│ + validate()    │ │ + validate()     │ │ + validate()    │ │ + validate()    │</span>
+    <span class="s0">└─────────────────┘ └──────────────────┘ └─────────────────┘ └─────────────────┘</span>
+
+<span class="s0">═══════════════════════════════════════════════════════════════════════════════════</span>
+<span class="s0">4. INTERFAZ: Device (Dispositivo del Cajero)</span>
+<span class="s0">═══════════════════════════════════════════════════════════════════════════════════</span>
+
+                           <span class="s0">┌─────────────────────────┐</span>
+                           <span class="s0">│   &lt;&lt;interface&gt;&gt;         │</span>
+                           <span class="s0">│       Device            │</span>
+                           <span class="s0">├─────────────────────────┤</span>
+                           <span class="s0">│ + initialize()          │</span>
+                           <span class="s0">│ + getStatus()           │</span>
+                           <span class="s0">│ + isOperational()       │</span>
+                           <span class="s0">│ + reset()               │</span>
+                           <span class="s0">│ + getDeviceName()       │</span>
+                           <span class="s0">└─────────────────────────┘</span>
+                                      <span class="s0">△</span>
+              <span class="s0">┌───────────┬───────────┴──────────┬────────────┐</span>
+              <span class="s0">│           │                      │            │</span>
+    <span class="s0">┌─────────────────┐ ┌──────────────────┐ ┌─────────────┐ ┌────────────┐</span>
+    <span class="s0">│   CardReader    │ │  CashDispenser   │ │   Screen    │ │  Printer   │</span>
+    <span class="s0">├─────────────────┤ ├──────────────────┤ ├─────────────┤ ├────────────┤</span>
+    <span class="s0">│ - currentCard   │ │ - billInventory  │ │ - message   │ │ - paperLevel│</span>
+    <span class="s0">│ - failedAttempts│ │ - totalCash      │ │ - touchEnabl│ │ - receipts │</span>
+    <span class="s0">├─────────────────┤ ├──────────────────┤ ├─────────────┤ ├────────────┤</span>
+    <span class="s0">│ + readCard()    │ │ + dispenseCash() │ │ + display() │ │ + print()  │</span>
+    <span class="s0">│ + ejectCard()   │ │ + replenish()    │ │ + showMenu()│ │ + refill() │</span>
+    <span class="s0">│ + retainCard()  │ │ + needsRefill()  │ │ + showError()│ │            │</span>
+    <span class="s0">└─────────────────┘ └──────────────────┘ └─────────────┘ └────────────┘</span>
+
+<span class="s0">═══════════════════════════════════════════════════════════════════════════════════</span>
+<span class="s0">5. INTERFAZ: Validator&lt;T&gt; (Validador)</span>
+<span class="s0">═══════════════════════════════════════════════════════════════════════════════════</span>
+
+                           <span class="s0">┌─────────────────────────┐</span>
+                           <span class="s0">│   &lt;&lt;interface&gt;&gt;         │</span>
+                           <span class="s0">│    Validator&lt;T&gt;         │</span>
+                           <span class="s0">├─────────────────────────┤</span>
+                           <span class="s0">│ + validate(T): boolean  │</span>
+                           <span class="s0">│ + getErrorMessage()     │</span>
+                           <span class="s0">│ + reset()               │</span>
+                           <span class="s0">└─────────────────────────┘</span>
+                                      <span class="s0">△</span>
+                         <span class="s0">┌────────────┴────────────┐</span>
+                         <span class="s0">│                         │</span>
+              <span class="s0">┌──────────────────┐      ┌──────────────────────┐</span>
+              <span class="s0">│   PinValidator   │      │  AmountValidator     │</span>
+              <span class="s0">├──────────────────┤      ├──────────────────────┤</span>
+              <span class="s0">│ - correctPin     │      │ - minAmount          │</span>
+              <span class="s0">│ - failedAttempts │      │ - maxAmount          │</span>
+              <span class="s0">│ - maxAttempts    │      │ - multipleOf         │</span>
+              <span class="s0">│ - locked         │      ├──────────────────────┤</span>
+              <span class="s0">├──────────────────┤      │ + validate(Double)   │</span>
+              <span class="s0">│ + validate(String│      │ + validateWithBalance│</span>
+              <span class="s0">│ + isLocked()     │      └──────────────────────┘</span>
+              <span class="s0">│ + getRemainingAt.│</span>
+              <span class="s0">└──────────────────┘</span>
+
+<span class="s0">═══════════════════════════════════════════════════════════════════════════════════</span>
+<span class="s0">6. CLASES DE SOPORTE Y COMPOSICIÓN</span>
+<span class="s0">═══════════════════════════════════════════════════════════════════════════════════</span>
+
+<span class="s0">┌─────────────────────┐</span>
+<span class="s0">│       Card          │</span>
+<span class="s0">├─────────────────────┤</span>
+<span class="s0">│ - cardNumber        │</span>
+<span class="s0">│ - pin               │</span>
+<span class="s0">│ - accountNumber     │         ┌──────────────────────────┐</span>
+<span class="s0">│ - blocked           │         │    BankDatabase          │</span>
+<span class="s0">│ - expirationDate    │         ├──────────────────────────┤</span>
+<span class="s0">├─────────────────────┤         │ - customers: Map         │</span>
+<span class="s0">│ + validatePin()     │◄────────│ - accounts: Map          │</span>
+<span class="s0">│ + block()           │         │ - cards: Map             │</span>
+<span class="s0">│ + unblock()         │         │ - employees: Map         │</span>
+<span class="s0">│ + isValid()         │         ├──────────────────────────┤</span>
+<span class="s0">└─────────────────────┘         │ + getAccount()           │</span>
+                                <span class="s0">│ + getCard()              │</span>
+                                <span class="s0">│ + authenticateCard()     │</span>
+                                <span class="s0">│ + generateTransactionId()│</span>
+                                <span class="s0">└──────────────────────────┘</span>
+
+<span class="s0">═══════════════════════════════════════════════════════════════════════════════════</span>
+<span class="s0">7. CLASE PRINCIPAL: ATM (Composición de Dispositivos)</span>
+<span class="s0">═══════════════════════════════════════════════════════════════════════════════════</span>
+
+                        <span class="s0">┌────────────────────────────────┐</span>
+                        <span class="s0">│            ATM                 │</span>
+                        <span class="s0">├────────────────────────────────┤</span>
+                        <span class="s0">│ - atmId: String                │</span>
+                        <span class="s0">│ - location: String             │</span>
+                        <span class="s0">│ - sessionActive: boolean       │</span>
+                        <span class="s0">├────────────────────────────────┤</span>
+                        <span class="s0">│ COMPOSICIÓN (ATM &quot;tiene&quot;):     │</span>
+                        <span class="s0">│ - cardReader: CardReader       │◄───┐</span>
+                        <span class="s0">│ - cashDispenser: CashDispenser │◄───┤</span>
+                        <span class="s0">│ - screen: Screen               │◄───┤ Composición</span>
+                        <span class="s0">│ - printer: Printer             │◄───┤</span>
+                        <span class="s0">├────────────────────────────────┤    │</span>
+                        <span class="s0">│ ASOCIACIÓN:                    │    │</span>
+                        <span class="s0">│ - bankDatabase: BankDatabase   │◄───┘ Asociación</span>
+                        <span class="s0">│ - currentCard: Card            │</span>
+                        <span class="s0">│ - currentAccount: Account      │</span>
+                        <span class="s0">├────────────────────────────────┤</span>
+                        <span class="s0">│ + initialize()                 │</span>
+                        <span class="s0">│ + insertCard()                 │</span>
+                        <span class="s0">│ + authenticatePin()            │</span>
+                        <span class="s0">│ + checkBalance()               │</span>
+                        <span class="s0">│ + withdrawCash()               │</span>
+                        <span class="s0">│ + depositCash()                │</span>
+                        <span class="s0">│ + transferMoney()              │</span>
+                        <span class="s0">│ + ejectCard()                  │</span>
+                        <span class="s0">│ + replenishCash()              │</span>
+                        <span class="s0">└────────────────────────────────┘</span>
+
+<span class="s0">═══════════════════════════════════════════════════════════════════════════════════</span>
+<span class="s0">RELACIONES Y ASOCIACIONES</span>
+<span class="s0">═══════════════════════════════════════════════════════════════════════════════════</span>
+
+<span class="s0">Customer ──────1:N──────&gt; Account</span>
+   <span class="s0">│                         │</span>
+   <span class="s0">│                         │</span>
+   <span class="s0">1:N                      1:1</span>
+   <span class="s0">│                         │</span>
+   <span class="s0">▼                         ▼</span>
+  <span class="s0">Card ───────────────────&gt; Card</span>
+
+<span class="s0">Account ──────1:N──────&gt; Transaction</span>
+
+<span class="s0">ATM ─────────◆ (compone) ──&gt; CardReader</span>
+    <span class="s0">─────────◆ (compone) ──&gt; CashDispenser</span>
+    <span class="s0">─────────◆ (compone) ──&gt; Screen</span>
+    <span class="s0">─────────◆ (compone) ──&gt; Printer</span>
+    <span class="s0">─────────◇ (asocia)  ──&gt; BankDatabase</span>
+
+<span class="s0">═══════════════════════════════════════════════════════════════════════════════════</span>
+<span class="s0">LEYENDA</span>
+<span class="s0">═══════════════════════════════════════════════════════════════════════════════════</span>
+
+<span class="s0">△         = Herencia (extends/implements)</span>
+<span class="s0">*         = Método abstracto</span>
+<span class="s0">@Override = Método sobrescrito</span>
+<span class="s0">◆         = Composición (el contenedor &quot;posee&quot; el componente)</span>
+<span class="s0">◇         = Asociación (el objeto &quot;usa&quot; otro objeto)</span>
+<span class="s0">1:N       = Relación uno a muchos</span>
+<span class="s0">1:1       = Relación uno a uno</span>
+
+<span class="s0">═══════════════════════════════════════════════════════════════════════════════════</span>
+<span class="s0">RESUMEN DE CLASES</span>
+<span class="s0">═══════════════════════════════════════════════════════════════════════════════════</span>
+
+<span class="s0">CLASES BASE (5):</span>
+<span class="s0">1. Account (abstracta)</span>
+<span class="s0">2. Person (abstracta)</span>
+<span class="s0">3. Transaction (abstracta)</span>
+<span class="s0">4. Device (interfaz)</span>
+<span class="s0">5. Validator&lt;T&gt; (interfaz)</span>
+
+<span class="s0">SUBCLASES/IMPLEMENTACIONES (14):</span>
+<span class="s0">1. CheckingAccount</span>
+<span class="s0">2. SavingsAccount</span>
+<span class="s0">3. Customer</span>
+<span class="s0">4. BankEmployee</span>
+<span class="s0">5. WithdrawalTransaction</span>
+<span class="s0">6. DepositTransaction</span>
+<span class="s0">7. TransferTransaction</span>
+<span class="s0">8. BalanceInquiryTransaction</span>
+<span class="s0">9. CardReader</span>
+<span class="s0">10. CashDispenser</span>
+<span class="s0">11. Screen</span>
+<span class="s0">12. Printer</span>
+<span class="s0">13. PinValidator</span>
+<span class="s0">14. AmountValidator</span>
+
+<span class="s0">CLASES DE SOPORTE (3):</span>
+<span class="s0">1. Card</span>
+<span class="s0">2. BankDatabase</span>
+<span class="s0">3. ATM</span>
+
+<span class="s0">TOTAL: 22 clases principales + DTOs + Controllers + Services = 26+ clases</span>
+
+<span class="s0">═══════════════════════════════════════════════════════════════════════════════════</span>
+<span class="s0">FIN DEL DIAGRAMA</span>
+<span class="s0">═══════════════════════════════════════════════════════════════════════════════════</span>
+</pre>
+</body>
+</html>
